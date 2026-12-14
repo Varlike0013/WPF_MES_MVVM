@@ -7,11 +7,12 @@
 
     <!-- ===== 隐式行样式：交替色 + hover + 选中 ===== -->
     <Style TargetType="DataGridRow">
-        <!-- 默认奇数行：纯白 -->
+        <!-- 奇数行：亮色纯白 / 暗色深蓝 -->
         <Setter Property="Background" Value="{StaticResource RowOddBrush}"/>
+        <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
 
         <Style.Triggers>
-            <!-- 偶数行：淡蓝（交替色核心） -->
+            <!-- 偶数行：亮色淡蓝 / 暗色中深蓝（交替色核心） -->
             <Trigger Property="ItemsControl.AlternationIndex" Value="1">
                 <Setter Property="Background" Value="{StaticResource RowEvenBrush}"/>
             </Trigger>
@@ -24,6 +25,18 @@
                 <Setter Property="Background" Value="{StaticResource RowSelectedBrush}"/>
             </Trigger>
         </Style.Triggers>
+    </Style>
+
+    <!-- ===== DataGrid 表头文字：按 Label 语义加粗 ===== -->
+    <Style x:Key="DataGridHeaderLabel" TargetType="Label">
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="FontWeight" Value="Bold"/>
+        <Setter Property="Foreground" Value="{StaticResource LabelTextBrush}"/>
+        <Setter Property="HorizontalAlignment" Value="Stretch"/>
+        <Setter Property="HorizontalContentAlignment" Value="Center"/>
+        <Setter Property="VerticalAlignment" Value="Stretch"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+        <Setter Property="Padding" Value="0"/>
     </Style>
 
     <!-- ===== DataGrid 主体 ===== -->
@@ -53,14 +66,22 @@
         <Setter Property="ColumnHeaderStyle">
             <Setter.Value>
                 <Style TargetType="DataGridColumnHeader">
-                    <Setter Property="Background" Value="{StaticResource InfoHeaderBrush}"/>
-                    <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
-                    <Setter Property="FontWeight" Value="SemiBold"/>
+                    <Setter Property="Background" Value="{StaticResource TableHeaderBrush}"/>
+                    <Setter Property="Foreground" Value="{StaticResource LabelTextBrush}"/>
+                    <Setter Property="FontWeight" Value="Bold"/>
                     <Setter Property="Padding" Value="10,0"/>
                     <Setter Property="BorderThickness" Value="0,0,1,1"/>
                     <Setter Property="BorderBrush" Value="{StaticResource GridLineBrush}"/>
-                    <Setter Property="HorizontalContentAlignment" Value="Center"/>
-                    <Setter Property="VerticalContentAlignment" Value="Center"/>
+                    <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                    <Setter Property="VerticalContentAlignment" Value="Stretch"/>
+                    <Setter Property="ContentTemplate">
+                        <Setter.Value>
+                            <DataTemplate>
+                                <Label Content="{Binding}"
+                                       Style="{StaticResource DataGridHeaderLabel}" />
+                            </DataTemplate>
+                        </Setter.Value>
+                    </Setter>
                 </Style>
             </Setter.Value>
         </Setter>
@@ -72,12 +93,14 @@
                     <Setter Property="Padding" Value="8,0"/>
                     <Setter Property="BorderThickness" Value="0"/>
                     <Setter Property="VerticalContentAlignment" Value="Center"/>
+                    <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
                     <Setter Property="Template">
                         <Setter.Value>
                             <ControlTemplate TargetType="DataGridCell">
                                 <Border Background="{TemplateBinding Background}"
                                         Padding="{TemplateBinding Padding}">
-                                    <ContentPresenter VerticalAlignment="Center"/>
+                                    <ContentPresenter VerticalAlignment="Center"
+                                                      TextElement.Foreground="{TemplateBinding Foreground}"/>
                                 </Border>
                             </ControlTemplate>
                         </Setter.Value>

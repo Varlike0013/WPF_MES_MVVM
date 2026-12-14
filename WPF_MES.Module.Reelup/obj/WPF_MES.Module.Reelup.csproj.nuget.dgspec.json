@@ -417,7 +417,7 @@
             },
             "Oracle.ManagedDataAccess.Core": {
               "target": "Package",
-              "version": "[23.26.400, )"
+              "version": "[23.26.301, )"
             }
           },
           "imports": [

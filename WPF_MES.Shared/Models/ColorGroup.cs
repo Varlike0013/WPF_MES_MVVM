@@ -1,10 +1,16 @@
-﻿using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.ComponentModel;
 using System.Windows.Media;
+using WPF_MES.Shared.Converters;
 
 namespace WPF_MES.Shared.Models;
 
+/// <summary>
+/// 颜色分组展示模型，供统计/颜色配置界面共用。
+/// </summary>
 public partial class ColorGroup : ObservableObject
 {
+    private static readonly ColorToHexConverter HexConverter = new();
+
     [ObservableProperty] private Color _color;
     [ObservableProperty] private string _hexCode = string.Empty;
     [ObservableProperty] private int _count;
@@ -15,15 +21,14 @@ public partial class ColorGroup : ObservableObject
         _brush = new SolidColorBrush(color);
         Color = color;
         Count = count;
+        HexCode = HexConverter.Convert(color, typeof(string), null,
+            System.Globalization.CultureInfo.InvariantCulture)?.ToString() ?? string.Empty;
     }
 
     partial void OnColorChanged(Color value)
     {
-        // 如果全不透明，只显示 #RRGGBB；如果有透明度，显示 #AARRGGBB
-        HexCode = value.A == 255
-            ? $"#{value.R:X2}{value.G:X2}{value.B:X2}"
-            : $"#{value.A:X2}{value.R:X2}{value.G:X2}{value.B:X2}";
-
+        HexCode = HexConverter.Convert(value, typeof(string), null,
+            System.Globalization.CultureInfo.InvariantCulture)?.ToString() ?? string.Empty;
         Brush.Color = value;
     }
 }

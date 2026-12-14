@@ -4,6 +4,7 @@ using System.Collections.ObjectModel;
 using System.Windows;
 using WPF_MES.Contracts;
 using WPF_MES.Shared;
+using WPF_MES.Shared.Themes;
 using WPF_MES_MVVM.Services;
 
 namespace WPF_MES_MVVM.ViewModels;
@@ -12,6 +13,7 @@ public partial class ShellViewModel : ObservableObject
 {
     private readonly IModule _module;
     private readonly LoginResult _loginResult;
+    private readonly IReadOnlyList<IFeatureModule> _features;
 
     // 页面缓存：key = 标题，value = 已创建的用户控件
     private readonly Dictionary<string, System.Windows.Controls.UserControl> _pageCache = new();
@@ -24,6 +26,7 @@ public partial class ShellViewModel : ObservableObject
 
     private const string FavoriteGroupTitle = "⭐ 我的收藏";
     private readonly JsonConfig<Models.FavoritesData> _favConfig;
+    private readonly JsonConfig<Models.AppSettings> _appSettings;
 
     // ============ 菜单 & 页签 ============
 
@@ -50,13 +53,21 @@ public partial class ShellViewModel : ObservableObject
 
     [ObservableProperty] private bool _isCurrentFavorite;
 
+    // ============ 主题 ============
+
+    [ObservableProperty] private bool _isDarkTheme;
+
     /// <summary>注销事件</summary>
     public event Action? LogoutRequested;
 
-    public ShellViewModel(IModule module, LoginResult loginResult)
+    public ShellViewModel(
+        IModule module,
+        LoginResult loginResult,
+        IEnumerable<IFeatureModule>? features = null)
     {
         _module = module;
         _loginResult = loginResult;
+        _features = features?.ToList() ?? new List<IFeatureModule>();
 
         Title = module.DisplayName;
         UserDisplay = $"{loginResult.UserName} ({loginResult.UserNo})";
@@ -65,6 +76,10 @@ public partial class ShellViewModel : ObservableObject
         // 加载收藏配置
         _favConfig = new JsonConfig<Models.FavoritesData>("favorites.json");
         LoadFavoritesFromConfig();
+
+        // 主题状态（App 启动时已恢复，这里同步给按钮显示）
+        _appSettings = new JsonConfig<Models.AppSettings>("settings.json");
+        IsDarkTheme = ThemeColors.UseDark;
 
         BuildMenu();
         StartClock();
@@ -83,6 +98,14 @@ public partial class ShellViewModel : ObservableObject
         var nodes = _module.GetMenuItems().ToList();
         // 主程序统一追加全局项  ← 关键
         GlobalMenuProvider.AttachTo(nodes);
+
+        // 功能插件按路径插入；相同路径不覆盖
+        foreach (var feature in _features)
+        {
+            if (ModuleMenuTree.TryAdd(nodes, feature.MenuPath, feature.CreateView)) continue;
+            Logger.Warn($"[FEATURE] 跳过已存在或非法菜单路径：{feature.MenuPath}");
+        }
+
         foreach (var node in nodes)
         {
             var vm = CreateMenuNode(node);
@@ -367,6 +390,19 @@ public partial class ShellViewModel : ObservableObject
 
     [RelayCommand]
     private void Logout() => LogoutRequested?.Invoke();
+
+    /// <summary>切换明暗主题并立即保存</summary>
+    [RelayCommand]
+    private void ToggleTheme()
+    {
+        ThemeColors.UseDark = !ThemeColors.UseDark;
+        IsDarkTheme = ThemeColors.UseDark;
+
+        _appSettings.Data.UseDark = IsDarkTheme;
+        _appSettings.Save();
+
+        Logger.Info($"[THEME] Switched to {(IsDarkTheme ? "Dark" : "Light")}");
+    }
 
     #endregion
 

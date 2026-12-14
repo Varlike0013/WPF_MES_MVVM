@@ -1,4 +1,4 @@
-<UserControl x:Class="WPF_MES_MVVM.Views.ShareInfoView"
+﻿<UserControl x:Class="WPF_MES_MVVM.Views.ShareInfoView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              FontFamily="Microsoft YaHei" FontSize="13">
@@ -28,7 +28,7 @@
         <!-- 顶部标题（保留，用作页面内标题） -->
         <Border Grid.Row="0" Background="{StaticResource PrimaryBrush}" Padding="14,10">
             <TextBlock Text="共享信息中心"
-                       FontSize="16" FontWeight="Bold" Foreground="White"/>
+                       FontSize="16" FontWeight="Bold" Foreground="{StaticResource OnPrimaryBrush}"/>
         </Border>
 
         <!-- 工具栏 -->
@@ -196,7 +196,7 @@
                                         Width="70"/>
                             </StackPanel>
 
-                            <Border Background="#FAFAFA"
+                            <Border Background="{StaticResource SecondaryBgBrush}"
                                 BorderBrush="{StaticResource CardBorderBrush}"
                                 BorderThickness="1"
                                 CornerRadius="4"

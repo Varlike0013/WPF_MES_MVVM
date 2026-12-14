@@ -22,3 +22,6 @@ E:\Git\WPF_MES\WPF_MES.Module.GEDTA\bin\Debug\net10.0-windows\System.DirectorySe
 E:\Git\WPF_MES\WPF_MES.Module.GEDTA\bin\Debug\net10.0-windows\runtimes\linux\lib\net8.0\System.DirectoryServices.Protocols.dll
 E:\Git\WPF_MES\WPF_MES.Module.GEDTA\bin\Debug\net10.0-windows\runtimes\osx\lib\net8.0\System.DirectoryServices.Protocols.dll
 E:\Git\WPF_MES\WPF_MES.Module.GEDTA\bin\Debug\net10.0-windows\runtimes\win\lib\net8.0\System.DirectoryServices.Protocols.dll
+E:\Git\WPF_MES\.verify-build\WPF_MES.Module.GEDTA.deps.json
+E:\Git\WPF_MES\.verify-build\WPF_MES.Module.GEDTA.dll
+E:\Git\WPF_MES\.verify-build\WPF_MES.Module.GEDTA.pdb

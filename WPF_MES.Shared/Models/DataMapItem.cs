@@ -1,9 +1,9 @@
-﻿using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.ComponentModel;
 
 namespace WPF_MES.Shared.Models;
 
 /// <summary>
-/// dataMap 的一行
+/// 通用可观察键值项。
 /// </summary>
 public partial class DataMapItem : ObservableObject
 {

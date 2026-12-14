@@ -15,3 +15,230 @@
 2026-11-09 09:53:39.238 [INFO] [CLEAR-KP] DeleteAll OK: 2 items, affected=4
 2026-11-09 09:56:22.400 [INFO] [EXIT] Program exit.
 2026-11-09 09:56:22.447 [INFO] [EXIT] Application exiting.
+2026-11-09 09:59:46.500 [INFO] [START] Args=
+2026-11-09 09:59:46.501 [INFO] [START] Console=False
+2026-11-09 09:59:46.552 [INFO] [MODULE LOADED] Key=AOI, Name=AOI 自动光学检测
+2026-11-09 09:59:46.552 [INFO] [MODULE LOADED] Key=GEDTA, Name=GEDTA 制造执行系统
+2026-11-09 09:59:46.552 [INFO] [MODULE LOADED] Key=ReelUp, Name=ReelUp 上料与投入产出
+2026-11-09 09:59:46.552 [INFO] [MODULE LOADED] Key=SAJET, Name=SAJET 制造执行系统
+2026-11-09 09:59:46.552 [INFO] [MODULE] Loaded: AOI - AOI 自动光学检测
+2026-11-09 09:59:46.552 [INFO] [MODULE] Loaded: GEDTA - GEDTA 制造执行系统
+2026-11-09 09:59:46.552 [INFO] [MODULE] Loaded: ReelUp - ReelUp 上料与投入产出
+2026-11-09 09:59:46.552 [INFO] [MODULE] Loaded: SAJET - SAJET 制造执行系统
+2026-11-09 09:59:46.661 [INFO] [CONFIG] Loaded: login.json
+2026-11-09 09:59:55.391 [INFO] [CONFIG] Saved: login.json
+2026-11-09 09:59:55.452 [INFO] [LOGIN OK] Module=SAJET, UserNo=D360749
+2026-11-09 09:59:55.456 [INFO] [CONFIG] File not found, use default: favorites.json
+2026-11-09 10:01:41.732 [INFO] [SHARE] Loaded 8 root nodes from \\10.240.144.99\f\LeiHuang\share-info.json
+2026-11-09 10:08:59.403 [INFO] [CARTON] BatchUpdateStatus 打开, affected=1
+2026-11-09 10:09:09.157 [INFO] [CARTON] WQC result: carton=269G006303, result=OK
+2026-11-09 10:38:53.410 [INFO] [FIND-ROUTE] SN=88AEDDCDE242, routes=3
+2026-11-09 10:38:57.492 [INFO] [FIND-ROUTE] dip=DIP-TEST-PK_AOI, pack=P_TVI-PACK-OQC, matched=7
+2026-11-09 11:20:45.944 [INFO] [MAC] ========== DeleteAll Start ==========
+2026-11-09 11:20:45.944 [INFO] [MAC] Operator   : D360749
+2026-11-09 11:20:45.944 [INFO] [MAC] Serials    : 8SSB21D14182E1SZ6AV01CT,8SSB21D14182E1SZ6AC00PL,88AEDDCF3165
+2026-11-09 11:20:45.944 [INFO] [MAC] Reworks    : (无)
+2026-11-09 11:20:45.944 [INFO] [MAC] SerialsCnt : 3
+2026-11-09 11:20:45.944 [INFO] [MAC] ReworksCnt : 0
+2026-11-09 11:20:45.982 [INFO] [MAC] DeleteAll Result: 4 records affected (success)
+2026-11-09 11:20:45.982 [INFO] [MAC] ========== DeleteAll End ==========
+2026-11-09 11:20:50.147 [INFO] [RQ] Search: floor=ALL, start=2026-11-02, kw=, unfinished=False, count=50
+2026-11-09 11:20:54.252 [INFO] [RQ] Search: floor=ALL, start=2026-11-02, kw=, unfinished=True, count=5
+2026-11-09 11:21:00.020 [INFO] [RQ] Reply: idx=823244, emp=D360749, reply=OK, affected=1
+2026-11-09 11:21:01.789 [INFO] [RQ] Search: floor=ALL, start=2026-11-02, kw=, unfinished=True, count=4
+2026-11-09 11:21:04.516 [INFO] [RQ] Reply: idx=823243, emp=D360749, reply=OK, affected=1
+2026-11-09 11:21:05.282 [INFO] [RQ] Search: floor=ALL, start=2026-11-02, kw=, unfinished=True, count=3
+2026-11-09 11:21:19.986 [INFO] [RQ] Search: floor=ALL, start=2026-11-02, kw=, unfinished=True, count=4
+2026-11-09 11:21:23.499 [INFO] [RQ] Reply: idx=823245, emp=D360749, reply=OK, affected=1
+2026-11-09 11:21:24.620 [INFO] [RQ] Search: floor=ALL, start=2026-11-02, kw=, unfinished=True, count=3
+2026-11-09 13:45:32.770 [INFO] [TGS] Query: type=0, input=609, jobs=56
+2026-11-09 13:45:34.056 [INFO] [TGS] LoadSource start: procName=SAJET.SJ_CKCMD_CHANGEKP, RichTextBox=True
+2026-11-09 13:45:34.060 [INFO] [TGS] LoadSource got 221 chars
+2026-11-09 13:45:34.066 [INFO] [TGS] LoadSource written to RichTextBox
+2026-11-09 13:45:38.293 [INFO] [TGS] LoadSource start: procName=SAJET.SJ_CKRT_SN, RichTextBox=True
+2026-11-09 13:45:38.297 [INFO] [TGS] LoadSource got 797 chars
+2026-11-09 13:45:38.304 [INFO] [TGS] LoadSource written to RichTextBox
+2026-11-09 13:45:38.607 [INFO] [TGS] LoadSource start: procName=SAJET.SJ_GET_STAGE_DUTYID, RichTextBox=True
+2026-11-09 13:45:38.610 [INFO] [TGS] LoadSource got 792 chars
+2026-11-09 13:45:38.611 [INFO] [TGS] LoadSource written to RichTextBox
+2026-11-09 13:45:39.119 [INFO] [TGS] LoadSource start: procName=SAJET.SJ_CKRT_SN, RichTextBox=True
+2026-11-09 13:45:39.122 [INFO] [TGS] LoadSource got 797 chars
+2026-11-09 13:45:39.125 [INFO] [TGS] LoadSource written to RichTextBox
+2026-11-09 13:45:39.716 [INFO] [TGS] LoadSource start: procName=SAJET.SJ_CKCMD_CHANGEKP, RichTextBox=True
+2026-11-09 13:45:39.718 [INFO] [TGS] LoadSource got 221 chars
+2026-11-09 13:45:39.719 [INFO] [TGS] LoadSource written to RichTextBox
+2026-11-09 13:45:49.037 [INFO] [TGS] LoadSource start: procName=SAJET.SN_Q1, RichTextBox=True
+2026-11-09 13:45:49.040 [INFO] [TGS] LoadSource got 883 chars
+2026-11-09 13:45:49.041 [INFO] [TGS] LoadSource written to RichTextBox
+2026-11-09 13:45:52.857 [INFO] [TGS] LoadSource start: procName=SAJET.SJ_CKCMD_CHANGEKP, RichTextBox=True
+2026-11-09 13:45:52.859 [INFO] [TGS] LoadSource got 221 chars
+2026-11-09 13:45:52.863 [INFO] [TGS] LoadSource written to RichTextBox
+2026-11-09 13:46:14.823 [INFO] [TGS] LoadSource start: procName=SAJET.SJ_CKRT_PNY_MODEL, RichTextBox=True
+2026-11-09 13:46:14.866 [INFO] [TGS] LoadSource got 72915 chars
+2026-11-09 13:46:14.869 [INFO] [TGS] LoadSource written to RichTextBox
+2026-11-09 14:03:46.429 [INFO] [FIND-ROUTE] SN=88AEDDCDE281, routes=3
+2026-11-09 14:03:50.127 [INFO] [FIND-ROUTE] dip=DIP-TEST-PK_AOI, pack=P_TVI-PACK-OQC, matched=7
+2026-11-09 14:11:12.188 [INFO] [MAC] ========== DeleteAll Start ==========
+2026-11-09 14:11:12.188 [INFO] [MAC] Operator   : D360749
+2026-11-09 14:11:12.189 [INFO] [MAC] Serials    : (无)
+2026-11-09 14:11:12.189 [INFO] [MAC] Reworks    : RW2026110940117
+2026-11-09 14:11:12.189 [INFO] [MAC] SerialsCnt : 0
+2026-11-09 14:11:12.189 [INFO] [MAC] ReworksCnt : 1
+2026-11-09 14:11:12.406 [INFO] [MAC] DeleteAll Result: 14 records affected (success)
+2026-11-09 14:11:12.406 [INFO] [MAC] ========== DeleteAll End ==========
+2026-11-09 14:17:10.747 [INFO] [STATUS] Match: 261182928400659 -> 261182928400659
+2026-11-09 14:18:40.266 [INFO] [STATUS] Match: 261182928400658 -> 261182928400658
+2026-11-09 14:18:58.692 [INFO] [STATUS] Match: 226110200 250217 -> 261182928400526
+2026-11-09 14:19:26.197 [INFO] [STATUS] Match: 226109970 430309 -> 261182928400527
+2026-11-09 14:19:44.495 [INFO] [STATUS] Match: 261182928400214 -> 261182928400214
+2026-11-09 14:20:03.136 [INFO] [STATUS] Match: 261182928400215 -> 261182928400215
+2026-11-09 14:20:43.912 [INFO] [CLEAR-KP] DeleteAll OK: 2 items, affected=4
+2026-11-09 14:21:22.038 [INFO] [CLEAR-KP] DeleteAll OK: 2 items, affected=4
+2026-11-09 14:38:16.332 [INFO] [TGS] Query: type=0, input=655, jobs=3
+2026-11-09 14:38:17.942 [INFO] [TGS] LoadSource start: procName=SAJET.SJ_INPUT_PDLINE2, RichTextBox=True
+2026-11-09 14:38:17.954 [INFO] [TGS] LoadSource got 6385 chars
+2026-11-09 14:38:17.955 [INFO] [TGS] LoadSource written to RichTextBox
+2026-11-09 14:38:23.241 [INFO] [TGS] LoadSource start: procName=SAJET.SJ_CKCMD_WORK, RichTextBox=True
+2026-11-09 14:38:23.244 [INFO] [TGS] LoadSource got 303 chars
+2026-11-09 14:38:23.255 [INFO] [TGS] LoadSource written to RichTextBox
+2026-11-09 14:38:23.927 [INFO] [TGS] LoadSource start: procName=SAJET.SJ_INPUT_PDLINE2, RichTextBox=True
+2026-11-09 14:38:23.932 [INFO] [TGS] LoadSource got 6385 chars
+2026-11-09 14:38:23.933 [INFO] [TGS] LoadSource written to RichTextBox
+2026-11-09 14:38:24.351 [INFO] [TGS] LoadSource start: procName=SAJET.SJ_CKCMD_WORK, RichTextBox=True
+2026-11-09 14:38:24.353 [INFO] [TGS] LoadSource got 303 chars
+2026-11-09 14:38:24.355 [INFO] [TGS] LoadSource written to RichTextBox
+2026-11-09 14:38:24.728 [INFO] [TGS] LoadSource start: procName=SAJET.SJ_CKSYS_EMP_OUT, RichTextBox=True
+2026-11-09 14:38:24.731 [INFO] [TGS] LoadSource got 640 chars
+2026-11-09 14:38:24.731 [INFO] [TGS] LoadSource written to RichTextBox
+2026-11-09 14:38:25.364 [INFO] [TGS] LoadSource start: procName=SAJET.SJ_CKCMD_WORK, RichTextBox=True
+2026-11-09 14:38:25.367 [INFO] [TGS] LoadSource got 303 chars
+2026-11-09 14:38:25.369 [INFO] [TGS] LoadSource written to RichTextBox
+2026-11-09 14:38:26.405 [INFO] [TGS] LoadSource start: procName=SAJET.SJ_INPUT_PDLINE2, RichTextBox=True
+2026-11-09 14:38:26.410 [INFO] [TGS] LoadSource got 6385 chars
+2026-11-09 14:38:26.413 [INFO] [TGS] LoadSource written to RichTextBox
+2026-11-09 14:54:29.918 [INFO] [FIND-ROUTE] SN=QJ5102E64501C3C, routes=3
+2026-11-09 14:54:34.771 [INFO] [FIND-ROUTE] dip=DIP-DAOI-TEST, pack=P-CHKPART-CHKSSN-PACK-OQC, matched=2
+2026-11-09 14:55:04.203 [INFO] [RQ] Search: floor=ALL, start=2026-11-02, kw=, unfinished=False, count=50
+2026-11-09 14:55:07.350 [INFO] [RQ] Search: floor=ALL, start=2026-11-02, kw=, unfinished=False, count=50
+2026-11-09 14:55:11.598 [INFO] [RQ] Reply: idx=823248, emp=D360749, reply=OK, affected=1
+2026-11-09 14:55:12.566 [INFO] [RQ] Search: floor=ALL, start=2026-11-02, kw=, unfinished=False, count=50
+2026-11-09 14:55:20.732 [INFO] [STATUS] Match: 261182928400215 -> 261182928400215
+2026-11-09 14:55:31.421 [INFO] [TGS] LoadSource start: procName=SAJET.SJ_CKCMD_WORK, RichTextBox=True
+2026-11-09 14:55:31.423 [INFO] [TGS] LoadSource got 303 chars
+2026-11-09 14:55:31.436 [INFO] [TGS] LoadSource written to RichTextBox
+2026-11-09 14:55:31.809 [INFO] [TGS] LoadSource start: procName=SAJET.SJ_INPUT_PDLINE2, RichTextBox=True
+2026-11-09 14:55:31.813 [INFO] [TGS] LoadSource got 6385 chars
+2026-11-09 14:55:31.814 [INFO] [TGS] LoadSource written to RichTextBox
+2026-11-09 14:58:13.845 [INFO] [TGS] Query: type=0, input=305, jobs=7
+2026-11-09 14:58:15.062 [INFO] [TGS] LoadSource start: procName=SAJET.CHK_SN_HOLD_PROCESS, RichTextBox=True
+2026-11-09 14:58:15.067 [INFO] [TGS] LoadSource got 4526 chars
+2026-11-09 14:58:15.087 [INFO] [TGS] LoadSource written to RichTextBox
+2026-11-09 14:58:20.424 [INFO] [TGS] LoadSource start: procName=SAJET.SJ_CKRT_SN, RichTextBox=True
+2026-11-09 14:58:20.427 [INFO] [TGS] LoadSource got 797 chars
+2026-11-09 14:58:20.431 [INFO] [TGS] LoadSource written to RichTextBox
+2026-11-09 14:58:20.815 [INFO] [TGS] LoadSource start: procName=SAJET.CHK_PROCESS2, RichTextBox=True
+2026-11-09 14:58:20.817 [INFO] [TGS] LoadSource got 772 chars
+2026-11-09 14:58:20.818 [INFO] [TGS] LoadSource written to RichTextBox
+2026-11-09 14:58:28.876 [INFO] [TGS] LoadSource start: procName=SAJET.SJ_CKRT_SN, RichTextBox=True
+2026-11-09 14:58:28.879 [INFO] [TGS] LoadSource got 797 chars
+2026-11-09 14:58:28.880 [INFO] [TGS] LoadSource written to RichTextBox
+2026-11-09 14:58:45.099 [INFO] [TGS] Query: type=0, input=655, jobs=3
+2026-11-09 14:58:47.692 [INFO] [TGS] Query: type=0, input=656, jobs=4
+2026-11-09 14:58:48.659 [INFO] [TGS] LoadSource start: procName=SAJET.SJ_CMD_CHECK_SN, RichTextBox=True
+2026-11-09 14:58:48.662 [INFO] [TGS] LoadSource got 1328 chars
+2026-11-09 14:58:48.663 [INFO] [TGS] LoadSource written to RichTextBox
+2026-11-09 14:59:40.162 [INFO] [TGS] Query: type=0, input=654, jobs=1
+2026-11-09 14:59:41.867 [INFO] [TGS] LoadSource start: procName=SAJET.SJ_SN_GET_PART_NO, RichTextBox=True
+2026-11-09 14:59:41.871 [INFO] [TGS] LoadSource got 637 chars
+2026-11-09 14:59:41.872 [INFO] [TGS] LoadSource written to RichTextBox
+2026-11-09 14:59:45.763 [INFO] [TGS] Query: type=0, input=653, jobs=6
+2026-11-09 14:59:47.364 [INFO] [TGS] LoadSource start: procName=SAJET.SJ_SN_AND_PART_8H, RichTextBox=True
+2026-11-09 14:59:47.366 [INFO] [TGS] LoadSource got 1235 chars
+2026-11-09 14:59:47.369 [INFO] [TGS] LoadSource written to RichTextBox
+2026-11-09 14:59:48.117 [INFO] [TGS] LoadSource start: procName=SAJET.SJ_CHK_ASUS_BSVI_TIMEOUT, RichTextBox=True
+2026-11-09 14:59:48.120 [INFO] [TGS] LoadSource got 4138 chars
+2026-11-09 14:59:48.122 [INFO] [TGS] LoadSource written to RichTextBox
+2026-11-09 14:59:48.426 [INFO] [TGS] LoadSource start: procName=SAJET.SJ_CHK_VI_BYCUSTOMER_BSVI_KAI, RichTextBox=True
+2026-11-09 14:59:48.472 [INFO] [TGS] LoadSource got 7955 chars
+2026-11-09 14:59:48.473 [INFO] [TGS] LoadSource written to RichTextBox
+2026-11-09 14:59:51.522 [INFO] [TGS] Query: type=0, input=650, jobs=10
+2026-11-09 14:59:54.152 [INFO] [TGS] LoadSource start: procName=SAJET.SJ_PACK_CHK_END, RichTextBox=True
+2026-11-09 14:59:54.156 [INFO] [TGS] LoadSource got 381 chars
+2026-11-09 14:59:54.157 [INFO] [TGS] LoadSource written to RichTextBox
+2026-11-09 15:10:21.714 [INFO] [TGS] Query: type=0, input=664, jobs=3
+2026-11-09 15:10:24.519 [INFO] [TGS] LoadSource start: procName=SAJET.SJ_CKSYS_EMP, RichTextBox=True
+2026-11-09 15:10:24.522 [INFO] [TGS] LoadSource got 300 chars
+2026-11-09 15:10:24.523 [INFO] [TGS] LoadSource written to RichTextBox
+2026-11-09 15:10:24.936 [INFO] [TGS] LoadSource start: procName=SAJET.SJ_CKRT_SN, RichTextBox=True
+2026-11-09 15:10:24.938 [INFO] [TGS] LoadSource got 797 chars
+2026-11-09 15:10:24.940 [INFO] [TGS] LoadSource written to RichTextBox
+2026-11-09 15:10:25.395 [INFO] [TGS] LoadSource start: procName=SAJET.SJ_CHKSN_SVI, RichTextBox=True
+2026-11-09 15:10:25.397 [INFO] [TGS] LoadSource got 536 chars
+2026-11-09 15:10:25.398 [INFO] [TGS] LoadSource written to RichTextBox
+2026-11-09 15:41:58.491 [INFO] [TGS] Query: type=0, input=366, jobs=54
+2026-11-09 15:42:14.827 [INFO] [TGS] Query: type=0, input=609, jobs=56
+2026-11-09 15:42:26.697 [INFO] [TGS] Query: type=0, input=366, jobs=54
+2026-11-09 15:44:25.323 [INFO] [TGS] Query: type=0, input=651, jobs=54
+2026-11-09 15:44:30.844 [INFO] [TGS] LoadSource start: procName=SAJET.SJ_REPAIR_CHK_DEFECT, RichTextBox=True
+2026-11-09 15:44:30.852 [INFO] [TGS] LoadSource got 5767 chars
+2026-11-09 15:44:30.855 [INFO] [TGS] LoadSource written to RichTextBox
+2026-11-09 15:44:33.528 [INFO] [TGS] LoadSource start: procName=SAJET.SJ_REPAIR_CHK_DEFECT, RichTextBox=True
+2026-11-09 15:44:33.534 [INFO] [TGS] LoadSource got 5767 chars
+2026-11-09 15:44:33.538 [INFO] [TGS] LoadSource written to RichTextBox
+2026-11-09 15:44:34.162 [INFO] [TGS] LoadSource start: procName=SAJET.CHECK_REPAIR_EMP, RichTextBox=True
+2026-11-09 15:44:34.166 [INFO] [TGS] LoadSource got 1251 chars
+2026-11-09 15:44:34.168 [INFO] [TGS] LoadSource written to RichTextBox
+2026-11-09 15:44:34.596 [INFO] [TGS] LoadSource start: procName=SAJET.SJ_CKRT_ROUTE2, RichTextBox=True
+2026-11-09 15:44:34.602 [INFO] [TGS] LoadSource got 2595 chars
+2026-11-09 15:44:34.605 [INFO] [TGS] LoadSource written to RichTextBox
+2026-11-09 15:44:35.651 [INFO] [TGS] LoadSource start: procName=SAJET.SJ_CKRT_SN, RichTextBox=True
+2026-11-09 15:44:35.653 [INFO] [TGS] LoadSource got 797 chars
+2026-11-09 15:44:35.654 [INFO] [TGS] LoadSource written to RichTextBox
+2026-11-09 15:44:46.653 [INFO] [TGS] LoadSource start: procName=SAJET.SJ_REPAIR_CHK_DEFECT, RichTextBox=True
+2026-11-09 15:44:46.660 [INFO] [TGS] LoadSource got 5767 chars
+2026-11-09 15:44:46.664 [INFO] [TGS] LoadSource written to RichTextBox
+2026-11-09 15:44:50.742 [INFO] [TGS] LoadSource start: procName=SAJET.CHECK_REPAIR_EMP, RichTextBox=True
+2026-11-09 15:44:50.744 [INFO] [TGS] LoadSource got 1251 chars
+2026-11-09 15:44:50.748 [INFO] [TGS] LoadSource written to RichTextBox
+2026-11-09 15:44:55.429 [INFO] [TGS] LoadSource start: procName=SAJET.SJ_REPAIR_CHK_DEFECT, RichTextBox=True
+2026-11-09 15:44:55.435 [INFO] [TGS] LoadSource got 5767 chars
+2026-11-09 15:44:55.448 [INFO] [TGS] LoadSource written to RichTextBox
+2026-11-09 15:45:35.905 [INFO] [TGS] LoadSource start: procName=SAJET.SJ_GET_REASONID_SN3, RichTextBox=True
+2026-11-09 15:45:35.912 [INFO] [TGS] LoadSource got 2714 chars
+2026-11-09 15:45:35.918 [INFO] [TGS] LoadSource written to RichTextBox
+2026-11-09 15:45:35.957 [INFO] [TGS] LoadSource start: procName=SAJET.SJ_CHK_LC_SN3, RichTextBox=True
+2026-11-09 15:45:35.967 [INFO] [TGS] LoadSource got 3611 chars
+2026-11-09 15:45:35.968 [INFO] [TGS] LoadSource written to RichTextBox
+2026-11-09 15:45:35.995 [INFO] [TGS] LoadSource start: procName=SAJET.SJ_GET_PART, RichTextBox=True
+2026-11-09 15:45:36.007 [INFO] [TGS] LoadSource got 209 chars
+2026-11-09 15:45:36.009 [INFO] [TGS] LoadSource written to RichTextBox
+2026-11-09 15:46:35.752 [INFO] [TGS] LoadSource start: procName=SAJET.SJ_REPAIR_CHK_DEFECT, RichTextBox=True
+2026-11-09 15:46:35.757 [INFO] [TGS] LoadSource got 5767 chars
+2026-11-09 15:46:35.759 [INFO] [TGS] LoadSource written to RichTextBox
+2026-11-09 15:46:41.842 [INFO] [TGS] LoadSource start: procName=SAJET.SJ_CKRT_SN, RichTextBox=True
+2026-11-09 15:46:41.844 [INFO] [TGS] LoadSource got 797 chars
+2026-11-09 15:46:41.849 [INFO] [TGS] LoadSource written to RichTextBox
+2026-11-09 15:46:44.541 [INFO] [TGS] LoadSource start: procName=SAJET.SJ_CKRT_ROUTE2, RichTextBox=True
+2026-11-09 15:46:44.545 [INFO] [TGS] LoadSource got 2595 chars
+2026-11-09 15:46:44.546 [INFO] [TGS] LoadSource written to RichTextBox
+2026-11-09 15:46:44.948 [INFO] [TGS] LoadSource start: procName=SAJET.CHECK_REPAIR_EMP, RichTextBox=True
+2026-11-09 15:46:44.955 [INFO] [TGS] LoadSource got 1251 chars
+2026-11-09 15:46:44.958 [INFO] [TGS] LoadSource written to RichTextBox
+2026-11-09 15:46:48.034 [INFO] [TGS] LoadSource start: procName=SAJET.SJ_REPAIR_CHK_DEFECT, RichTextBox=True
+2026-11-09 15:46:48.041 [INFO] [TGS] LoadSource got 5767 chars
+2026-11-09 15:46:48.046 [INFO] [TGS] LoadSource written to RichTextBox
+2026-11-09 15:47:39.966 [INFO] [TGS] LoadSource start: procName=SAJET.CHECK_REPAIR_EMP, RichTextBox=True
+2026-11-09 15:47:39.968 [INFO] [TGS] LoadSource got 1251 chars
+2026-11-09 15:47:39.973 [INFO] [TGS] LoadSource written to RichTextBox
+2026-11-09 15:47:40.883 [INFO] [TGS] LoadSource start: procName=SAJET.SJ_REPAIR_CHK_DEFECT, RichTextBox=True
+2026-11-09 15:47:40.889 [INFO] [TGS] LoadSource got 5767 chars
+2026-11-09 15:47:40.890 [INFO] [TGS] LoadSource written to RichTextBox
+2026-11-09 16:11:08.843 [INFO] [TGS] Query: type=0, input=664, jobs=4
+2026-11-09 17:47:40.636 [INFO] [STATUS] No match for QM9101G63600507
+2026-11-09 17:47:45.030 [INFO] [STATUS] Match: QM9101G63600507 -> 88AEDDCDE083
+2026-11-09 17:51:30.283 [INFO] [STATUS] Match: QM9101G63600507 -> 88AEDDCDE083
+2026-11-09 17:51:32.170 [INFO] [STATUS] Match: QM9101G63600507 -> 88AEDDCDE083
+2026-11-09 17:51:37.034 [INFO] [STATUS] No match for QM9101G63600507
+2026-11-09 17:51:40.806 [INFO] [STATUS] Match: QM9101G63600507 -> 88AEDDCDE3B6
+2026-11-10 08:09:51.291 [INFO] [EXIT] Program exit.
+2026-11-10 08:09:57.059 [INFO] [EXIT] Application exiting.

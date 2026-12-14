@@ -42,11 +42,26 @@
 		<ItemGroup>
 			<!-- 把 version 文件也加入拷贝列表 -->
 			<ModuleFiles Include="$(VersionFilePath)" />
-			<ModuleFiles Include="$(TargetDir)*.dll" />
-			<ModuleFiles Include="$(TargetDir)*.pdb" />
+			<ModuleFiles Include="$(TargetDir)$(AssemblyName).dll" />
+			<ModuleFiles Include="$(TargetDir)$(AssemblyName).pdb" />
+			<!-- Oracle 驱动由模块自带，不污染宿主 EXE 目录 -->
+			<ModuleFiles Include="$(TargetDir)Oracle.ManagedDataAccess.dll" />
+			<ModuleFiles Include="$(TargetDir)System.DirectoryServices.Protocols.dll" />
 		</ItemGroup>
 
-		<Copy SourceFiles="@(ModuleFiles)" DestinationFolder="$(HostModulesDir)" SkipUnchangedFiles="true" />
+		<Copy SourceFiles="@(ModuleFiles)" DestinationFolder="$(HostModulesDir)" SkipUnchangedFiles="true" ContinueOnError="WarnAndContinue" />
+	</Target>
+
+	<!-- 构建时把 SAJET.json 放到主程序 config 目录；运行时可直接改该文件 -->
+	<Target Name="CopySajetConfigToHost" AfterTargets="Build">
+		<PropertyGroup>
+			<HostConfigDir>$(MSBuildThisFileDirectory)..\WPF_MES_MVVM\bin\$(Configuration)\$(TargetFramework)\config\</HostConfigDir>
+		</PropertyGroup>
+		<MakeDir Directories="$(HostConfigDir)" />
+		<Copy SourceFiles="$(MSBuildThisFileDirectory)Config\SAJET.json"
+		      DestinationFiles="$(HostConfigDir)SAJET.json"
+		      SkipUnchangedFiles="true"
+		      ContinueOnError="WarnAndContinue" />
 	</Target>
 
 </Project>

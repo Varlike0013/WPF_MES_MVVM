@@ -8,7 +8,8 @@
         <ResourceDictionary Source="Buttons.xaml"/>
         <ResourceDictionary Source="ComboBoxes.xaml"/>
         <ResourceDictionary Source="DataGrids.xaml"/>
+        <ResourceDictionary Source="Controls.xaml"/>
         <ResourceDictionary Source="ScrollBars.xaml"/>
-        <ResourceDictionary Source="DarkSidebar.xaml"/>
+        <ResourceDictionary Source="Sidebar.xaml"/>
     </ResourceDictionary.MergedDictionaries>
 </ResourceDictionary>

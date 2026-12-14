@@ -1,6 +1,8 @@
 ﻿using Oracle.ManagedDataAccess.Client;
 using System.Data;
+using System.IO;
 using System.Text;
+using System.Text.Json;
 using WPF_MES.Contracts.Models;
 
 namespace WPF_MES.Module.SAJET.Services;
@@ -10,16 +12,46 @@ namespace WPF_MES.Module.SAJET.Services;
 /// </summary>
 internal static class OracleHelper
 {
-    private const string ConnString =
-        "User Id=SAJET;Password=tech;" +
-        "Data Source=10.240.144.17:1521/SAJET;" +
-        "Pooling=true;Min Pool Size=1;Max Pool Size=20;";
+    private const string ConfigFileName = "SAJET.json";
+
+    private sealed class DbConfig
+    {
+        public string UserId { get; set; } = string.Empty;
+        public string Password { get; set; } = string.Empty;
+        public string DataSource { get; set; } = string.Empty;
+        public bool Pooling { get; set; } = true;
+        public int MinPoolSize { get; set; } = 1;
+        public int MaxPoolSize { get; set; } = 20;
+    }
+
+    /// <summary>
+    /// 从 EXE 目录下 config/SAJET.json 读取连接参数。
+    /// 每次取连接都重新读取，运行中修改 JSON 后立即生效。
+    /// </summary>
+    private static string GetConnectionString()
+    {
+        var path = Path.Combine(AppContext.BaseDirectory, "config", ConfigFileName);
+        if (!File.Exists(path))
+            throw new FileNotFoundException($"未找到数据库配置文件：{path}", path);
+
+        var cfg = JsonSerializer.Deserialize<DbConfig>(File.ReadAllText(path))
+                  ?? throw new InvalidDataException($"数据库配置文件内容无效：{path}");
+
+        if (string.IsNullOrWhiteSpace(cfg.UserId) ||
+            string.IsNullOrWhiteSpace(cfg.Password) ||
+            string.IsNullOrWhiteSpace(cfg.DataSource))
+            throw new InvalidDataException($"数据库配置不完整（UserId / Password / DataSource）：{path}");
+
+        return $"User Id={cfg.UserId};Password={cfg.Password};Data Source={cfg.DataSource};" +
+               $"Pooling={cfg.Pooling};Min Pool Size={cfg.MinPoolSize};Max Pool Size={cfg.MaxPoolSize};";
+    }
+
     /// <summary>
     /// 获取数据库连接
     /// </summary>
     public static OracleConnection GetConnection()
     {
-        var conn = new OracleConnection(ConnString);
+        var conn = new OracleConnection(GetConnectionString());
         conn.Open();
         return conn;
     }

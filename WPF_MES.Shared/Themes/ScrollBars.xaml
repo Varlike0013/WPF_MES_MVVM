@@ -5,27 +5,25 @@
         <ResourceDictionary Source="Colors.xaml"/>
     </ResourceDictionary.MergedDictionaries>
 
-    <!-- ============================================================ -->
-    <!-- 深色滚动条（侧栏专用） -->
-    <!-- ============================================================ -->
-    <Style x:Key="DarkScrollBarThumb" TargetType="Thumb">
+    <!-- ============ 动态主题滚动条：亮色/暗色自动切换 ============ -->
+    <Style x:Key="ScrollBarThumbStyle" TargetType="Thumb">
         <Setter Property="OverridesDefaultStyle" Value="True"/>
         <Setter Property="IsTabStop" Value="False"/>
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Thumb">
                     <Border x:Name="Bd"
-                            Background="{StaticResource DarkScrollThumbBrush}"
+                            Background="{StaticResource ScrollThumbBrush}"
                             CornerRadius="3"
-                            Margin="2,0"/>
+                            Margin="2,0" />
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
                             <Setter TargetName="Bd" Property="Background"
-                                    Value="{StaticResource DarkScrollThumbHover}"/>
+                                    Value="{StaticResource ScrollThumbHoverBrush}"/>
                         </Trigger>
                         <Trigger Property="IsDragging" Value="True">
                             <Setter TargetName="Bd" Property="Background"
-                                    Value="{StaticResource DarkScrollThumbDrag}"/>
+                                    Value="{StaticResource ScrollThumbDragBrush}"/>
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
@@ -33,21 +31,20 @@
         </Setter>
     </Style>
 
-    <Style x:Key="DarkScrollBar" TargetType="ScrollBar">
+    <Style x:Key="ScrollBarStyle" TargetType="ScrollBar">
         <Setter Property="Width" Value="8"/>
-        <Setter Property="Background" Value="{StaticResource DarkScrollTrackBrush}"/>
+        <Setter Property="Background" Value="{StaticResource ScrollTrackBrush}"/>
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="ScrollBar">
                     <Grid Background="{TemplateBinding Background}">
-                        <!-- 轨道 -->
-                        <Track x:Name="PART_Track" IsDirectionReversed="True">
+                        <Track x:Name="PART_Track">
                             <Track.DecreaseRepeatButton>
                                 <RepeatButton Command="ScrollBar.PageUpCommand"
                                               Opacity="0" Focusable="False"/>
                             </Track.DecreaseRepeatButton>
                             <Track.Thumb>
-                                <Thumb Style="{StaticResource DarkScrollBarThumb}"/>
+                                <Thumb Style="{StaticResource ScrollBarThumbStyle}"/>
                             </Track.Thumb>
                             <Track.IncreaseRepeatButton>
                                 <RepeatButton Command="ScrollBar.PageDownCommand"
@@ -56,10 +53,24 @@
                         </Track>
                     </Grid>
                     <ControlTemplate.Triggers>
-                        <!-- 悬停时变宽一点，更易抓 -->
-                        <Trigger Property="IsMouseOver" Value="True">
-                            <Setter Property="Width" Value="10"/>
+                        <!-- 垂直方向反转，水平方向保持默认（否则拖动方向相反） -->
+                        <Trigger Property="Orientation" Value="Vertical">
+                            <Setter TargetName="PART_Track" Property="IsDirectionReversed" Value="True"/>
                         </Trigger>
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition Property="IsMouseOver" Value="True"/>
+                                <Condition Property="Orientation" Value="Vertical"/>
+                            </MultiTrigger.Conditions>
+                            <Setter Property="Width" Value="10"/>
+                        </MultiTrigger>
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition Property="IsMouseOver" Value="True"/>
+                                <Condition Property="Orientation" Value="Horizontal"/>
+                            </MultiTrigger.Conditions>
+                            <Setter Property="Height" Value="10"/>
+                        </MultiTrigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
             </Setter.Value>
@@ -72,69 +83,7 @@
         </Style.Triggers>
     </Style>
 
-    <!-- ============================================================ -->
-    <!-- 浅色滚动条（内容区通用） -->
-    <!-- ============================================================ -->
-    <Style x:Key="LightScrollBarThumb" TargetType="Thumb">
-        <Setter Property="OverridesDefaultStyle" Value="True"/>
-        <Setter Property="IsTabStop" Value="False"/>
-        <Setter Property="Template">
-            <Setter.Value>
-                <ControlTemplate TargetType="Thumb">
-                    <Border x:Name="Bd"
-                            Background="{StaticResource LightScrollThumbBrush}"
-                            CornerRadius="3"
-                            Margin="2,0"/>
-                    <ControlTemplate.Triggers>
-                        <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="Bd" Property="Background"
-                                    Value="{StaticResource LightScrollThumbHover}"/>
-                        </Trigger>
-                        <Trigger Property="IsDragging" Value="True">
-                            <Setter TargetName="Bd" Property="Background"
-                                    Value="{StaticResource LightScrollThumbDrag}"/>
-                        </Trigger>
-                    </ControlTemplate.Triggers>
-                </ControlTemplate>
-            </Setter.Value>
-        </Setter>
-    </Style>
-
-    <Style x:Key="LightScrollBar" TargetType="ScrollBar">
-        <Setter Property="Width" Value="8"/>
-        <Setter Property="Background" Value="{StaticResource LightScrollTrackBrush}"/>
-        <Setter Property="Template">
-            <Setter.Value>
-                <ControlTemplate TargetType="ScrollBar">
-                    <Grid Background="{TemplateBinding Background}">
-                        <Track x:Name="PART_Track" IsDirectionReversed="True">
-                            <Track.DecreaseRepeatButton>
-                                <RepeatButton Command="ScrollBar.PageUpCommand"
-                                              Opacity="0" Focusable="False"/>
-                            </Track.DecreaseRepeatButton>
-                            <Track.Thumb>
-                                <Thumb Style="{StaticResource LightScrollBarThumb}"/>
-                            </Track.Thumb>
-                            <Track.IncreaseRepeatButton>
-                                <RepeatButton Command="ScrollBar.PageDownCommand"
-                                              Opacity="0" Focusable="False"/>
-                            </Track.IncreaseRepeatButton>
-                        </Track>
-                    </Grid>
-                    <ControlTemplate.Triggers>
-                        <Trigger Property="IsMouseOver" Value="True">
-                            <Setter Property="Width" Value="10"/>
-                        </Trigger>
-                    </ControlTemplate.Triggers>
-                </ControlTemplate>
-            </Setter.Value>
-        </Setter>
-        <Style.Triggers>
-            <Trigger Property="Orientation" Value="Horizontal">
-                <Setter Property="Height" Value="8"/>
-                <Setter Property="Width" Value="Auto"/>
-            </Trigger>
-        </Style.Triggers>
-    </Style>
+    <!-- 所有 ScrollViewer 默认使用动态主题滚动条 -->
+    <Style TargetType="ScrollBar" BasedOn="{StaticResource ScrollBarStyle}" />
 
 </ResourceDictionary>

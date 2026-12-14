@@ -6,11 +6,12 @@
     <UseWPF>true</UseWPF>
     <ImplicitUsings>enable</ImplicitUsings>
 	<UseWindowsForms>true</UseWindowsForms>
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
   </PropertyGroup>
 
   <ItemGroup>
     <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
-    <PackageReference Include="Oracle.ManagedDataAccess.Core" Version="23.26.400" />
+    <PackageReference Include="Oracle.ManagedDataAccess.Core" Version="23.26.301" />
   </ItemGroup>
 
   <ItemGroup>
@@ -30,12 +31,15 @@
     <MakeDir Directories="$(HostModulesDir)" />
 
     <ItemGroup>
-      <ModuleFiles Include="$(TargetDir)*.dll" />
-      <ModuleFiles Include="$(TargetDir)*.pdb" />
+      <ModuleFiles Include="$(TargetDir)$(AssemblyName).dll" />
+      <ModuleFiles Include="$(TargetDir)$(AssemblyName).pdb" />
+      <!-- Oracle 驱动由模块自带，不污染宿主 EXE 目录 -->
+      <ModuleFiles Include="$(TargetDir)Oracle.ManagedDataAccess.dll" />
+      <ModuleFiles Include="$(TargetDir)System.DirectoryServices.Protocols.dll" />
     </ItemGroup>
 
     <!-- 复制且跳过未更改的文件 -->
-    <Copy SourceFiles="@(ModuleFiles)" DestinationFolder="$(HostModulesDir)" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="@(ModuleFiles)" DestinationFolder="$(HostModulesDir)" SkipUnchangedFiles="true" ContinueOnError="WarnAndContinue" />
   </Target>
 
 </Project>

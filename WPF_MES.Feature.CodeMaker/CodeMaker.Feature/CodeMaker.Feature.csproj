@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>WPF_MES.Feature.CodeMaker</AssemblyName>
+    <RootNamespace>CodeMaker.Feature</RootNamespace>
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\WPF_MES.Contracts\WPF_MES.Contracts.csproj" />
+    <ProjectReference Include="..\CodeMaker.Core\CodeMaker.Core.csproj" />
+    <ProjectReference Include="..\CodeMaker.Data\CodeMaker.Data.csproj" />
+  </ItemGroup>
+
+  <!-- 构建后：插件清单 DLL 放 Features 顶层，私有依赖放 Features/CodeMaker/ -->
+  <Target Name="CopyToHostFeatures" AfterTargets="Build">
+    <PropertyGroup>
+      <HostFeaturesDir>$(MSBuildThisFileDirectory)..\..\WPF_MES_MVVM\bin\$(Configuration)\$(TargetFramework)\Features\</HostFeaturesDir>
+      <HostPayloadDir>$(HostFeaturesDir)CodeMaker\</HostPayloadDir>
+    </PropertyGroup>
+    <MakeDir Directories="$(HostFeaturesDir);$(HostPayloadDir)" />
+    <ItemGroup>
+      <!-- 顶层只放插件自身，加载器无需递归扫描 -->
+      <FeatureSelf Include="$(TargetDir)$(AssemblyName).dll" />
+      <FeatureSelf Include="$(TargetDir)$(AssemblyName).pdb" />
+      <!-- 契约由宿主提供；其余依赖进插件同名子目录 -->
+      <FeaturePayload Include="$(TargetDir)*.dll"
+                      Exclude="$(TargetDir)$(AssemblyName).dll;$(TargetDir)WPF_MES.Contracts.dll" />
+      <FeaturePayload Include="$(TargetDir)*.pdb"
+                      Exclude="$(TargetDir)$(AssemblyName).pdb;$(TargetDir)WPF_MES.Contracts.pdb" />
+    </ItemGroup>
+    <Copy SourceFiles="@(FeatureSelf)" DestinationFolder="$(HostFeaturesDir)" SkipUnchangedFiles="true" ContinueOnError="WarnAndContinue" />
+    <Copy SourceFiles="@(FeaturePayload)" DestinationFolder="$(HostPayloadDir)" SkipUnchangedFiles="true" ContinueOnError="WarnAndContinue" />
+  </Target>
+
+</Project>

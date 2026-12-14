@@ -6,6 +6,16 @@
         <ResourceDictionary Source="Colors.xaml"/>
     </ResourceDictionary.MergedDictionaries>
 
+    <!-- Label 默认样式：字体更粗，亮色为深蓝偏黑 -->
+    <Style TargetType="Label">
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Foreground" Value="{StaticResource LabelTextBrush}"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+        <Setter Property="Padding" Value="0"/>
+    </Style>
+
     <!-- 表单说明标签：右对齐，次要色 -->
     <Style x:Key="CaptionLabel" TargetType="TextBlock">
         <Setter Property="FontSize" Value="13"/>

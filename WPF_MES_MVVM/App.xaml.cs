@@ -3,6 +3,7 @@ using System.Windows;
 using System.Windows.Media.Imaging;
 using WPF_MES.Contracts;
 using WPF_MES.Shared;
+using WPF_MES.Shared.Themes;
 using WPF_MES_MVVM.Services;
 using WPF_MES_MVVM.ViewModels;
 using WPF_MES_MVVM.Views;
@@ -20,7 +21,12 @@ public partial class App : Application
         Logger.Info($"[START] Args={string.Join(" ", e.Args)}");
         Logger.Info($"[START] Console={Logger.ConsoleEnabled}");
 
-        // 2. 加载模块
+        // 2. 恢复上次保存的主题（窗口创建前生效）
+        var appSettings = new JsonConfig<Models.AppSettings>("settings.json");
+        ThemeColors.UseDark = appSettings.Data.UseDark;
+        Logger.Info($"[THEME] UseDark={ThemeColors.UseDark}");
+
+        // 3. 加载模块
         var loader = new ModuleLoader();
         var modules = loader.LoadAllModules(out var errors);
 
@@ -45,13 +51,20 @@ public partial class App : Application
         foreach (var m in modules)
             Logger.Info($"[MODULE] Loaded: {m.ModuleKey} - {m.DisplayName}");
 
-        // 3. 登录 → Shell 循环
-        RunLoginLoop(modules);
+        // 4. 加载功能插件（Features 目录下的 WPF_MES.Feature.*.dll）
+        var features = FeatureModuleLoader.LoadAll(out var featureErrors);
+        foreach (var err in featureErrors)
+            Logger.Error($"[FEATURE ERROR] {err}");
+        if (features.Count > 0)
+            Logger.Info($"[FEATURE] Loaded: {features.Count}");
+
+        // 5. 登录 → Shell 循环
+        RunLoginLoop(modules, features);
     }
     /// <summary>
     /// 登录 → 主界面 循环。注销后回到登录，退出则结束。
     /// </summary>
-    private void RunLoginLoop(List<IModule> modules)
+    private void RunLoginLoop(List<IModule> modules, IReadOnlyList<IFeatureModule> features)
     {
         while (true)
         {
@@ -96,7 +109,7 @@ public partial class App : Application
             else
             {
                 // ---- 菜单式模块（SAJET 等）----
-                needRelogin = RunShellWindow(selectedModule, loginResult);
+                needRelogin = RunShellWindow(selectedModule, loginResult, features);
             }
 
             // ============================================================
@@ -134,11 +147,14 @@ public partial class App : Application
     /// 打开 Shell 窗口。
     /// 返回 true → 用户点了注销，回到登录；返回 false → 用户关闭窗口，退出程序。
     /// </summary>
-    private bool RunShellWindow(IModule module, LoginResult loginResult)
+    private bool RunShellWindow(
+        IModule module,
+        LoginResult loginResult,
+        IReadOnlyList<IFeatureModule> features)
     {
         bool isLogout = false;
 
-        var shellVm = new ShellViewModel(module, loginResult);
+        var shellVm = new ShellViewModel(module, loginResult, features);
         var shell = new ShellWindow { DataContext = shellVm };
 
         shellVm.LogoutRequested += () =>

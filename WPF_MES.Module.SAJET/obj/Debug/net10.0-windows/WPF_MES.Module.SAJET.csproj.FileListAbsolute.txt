@@ -81,3 +81,11 @@ E:\Git\WPF_MES\WPF_MES.Module.SAJET\obj\Debug\net10.0-windows\Views\SmtReelInfoV
 E:\Git\WPF_MES\WPF_MES.Module.SAJET\obj\Debug\net10.0-windows\Views\SmtReelInfoView.g.cs
 E:\Git\WPF_MES\WPF_MES.Module.SAJET\obj\Debug\net10.0-windows\Views\Dialogs\ReworkConfirmDialog.baml
 E:\Git\WPF_MES\WPF_MES.Module.SAJET\obj\Debug\net10.0-windows\Views\Dialogs\ReworkConfirmDialog.g.cs
+E:\Git\WPF_MES\WPF_MES.Module.SAJET\obj\Debug\net10.0-windows\Views\ReworkProblemView.baml
+E:\Git\WPF_MES\WPF_MES.Module.SAJET\obj\Debug\net10.0-windows\Views\ReworkProblemView.g.cs
+E:\Git\WPF_MES\.verify-build\WPF_MES_MVVM.deps.json
+E:\Git\WPF_MES\.verify-build\WPF_MES_MVVM.runtimeconfig.json
+E:\Git\WPF_MES\.verify-build\WPF_MES_MVVM.exe
+E:\Git\WPF_MES\.verify-build\WPF_MES.Module.SAJET.deps.json
+E:\Git\WPF_MES\.verify-build\WPF_MES.Module.SAJET.dll
+E:\Git\WPF_MES\.verify-build\WPF_MES.Module.SAJET.pdb

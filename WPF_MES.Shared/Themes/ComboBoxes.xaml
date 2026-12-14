@@ -102,7 +102,7 @@
                                                       RelativeSource={RelativeSource TemplatedParent}}"
                                     MaxHeight="{TemplateBinding MaxDropDownHeight}">
                                 <Border.Effect>
-                                    <DropShadowEffect Color="#000000"
+                                    <DropShadowEffect Color="{Binding Color, Source={StaticResource ShadowBrush}}"
                                                       BlurRadius="8"
                                                       ShadowDepth="2"
                                                       Opacity="0.15"/>

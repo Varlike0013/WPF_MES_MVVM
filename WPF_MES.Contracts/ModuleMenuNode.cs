@@ -11,6 +11,8 @@ public class ModuleMenuNode
 {
     /// <summary>菜单标题</summary>
     public string Title { get; set; } = string.Empty;
+    /// <summary>完整菜单路径，例如 "P02报表管理/管理/AAA"。模块自身菜单可为空</summary>
+    public string Path { get; set; } = string.Empty;
     /// <summary>叶子节点的视图工厂。分组节点为 null</summary>
     public Func<UserControl>? ViewFactory { get; set; }
     /// <summary>子节点。分组节点用，叶子节点为空</summary>

@@ -1,63 +1,69 @@
-﻿using System.Runtime.InteropServices;
 using System.IO;
+using System.Runtime.InteropServices;
 
 namespace WPF_MES.Shared.Network;
 
 /// <summary>
-/// 访问需要凭据的网络共享（UNC 路径）。
+/// 访问需要凭据的 UNC 网络共享。
 /// </summary>
 public static class NetworkShareConnector
 {
+    private const int ResourceTypeDisk = 0x1;
+    private const int ConnectTemporary = 0x00000004;
+
     [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
-    private class NETRESOURCE
+    private sealed class NetResource
     {
-        public int dwScope = 0;
-        public int dwType = 1;      // RESOURCETYPE_DISK
-        public int dwDisplayType = 0;
-        public int dwUsage = 0;
-        public string? lpLocalName = null;
+        public int dwScope;
+        public int dwType = ResourceTypeDisk;
+        public int dwDisplayType;
+        public int dwUsage;
+        public string? lpLocalName;
         public string? lpRemoteName;
-        public string? lpComment = null;
-        public string? lpProvider = null;
+        public string? lpComment;
+        public string? lpProvider;
     }
 
-    [DllImport("mpr.dll", CharSet = CharSet.Unicode)]
+    [DllImport("mpr.dll", CharSet = CharSet.Unicode, SetLastError = true)]
     private static extern int WNetAddConnection2(
-        NETRESOURCE lpNetResource, string? lpPassword, string? lpUsername, int dwFlags);
+        ref NetResource netResource,
+        string? password,
+        string? username,
+        int flags);
 
-    [DllImport("mpr.dll", CharSet = CharSet.Unicode)]
-    private static extern int WNetCancelConnection2(string lpName, int dwFlags, bool fForce);
+    [DllImport("mpr.dll", CharSet = CharSet.Unicode, SetLastError = true)]
+    private static extern int WNetCancelConnection2(string name, int flags, bool force);
 
-    /// <summary>
-    /// 尝试访问共享根目录。
-    /// 若系统已能访问（同域/已缓存凭据），直接返回成功；
-    /// 否则用给定凭据调用 WNetAddConnection2 建立连接。
-    /// </summary>
-    public static (bool ok, string message) Connect(string uncRoot, string? user, string? password)
+    public static (bool ok, string message) Connect(
+        string uncRoot,
+        string? user,
+        string? password,
+        bool temporary = false)
     {
+        if (string.IsNullOrWhiteSpace(uncRoot)) return (false, "UNC 路径为空");
+
         try
         {
-            if (Directory.Exists(uncRoot))
-                return (true, "已可直接访问");
+            if (Directory.Exists(uncRoot)) return (true, "已可直接访问");
         }
-        catch { }
+        catch { /* ignore */ }
 
         try
         {
-            var nr = new NETRESOURCE { lpRemoteName = uncRoot.TrimEnd('\\') };
-            int rc = WNetAddConnection2(nr, password ?? "", user ?? "", 0);
+            var resource = new NetResource { lpRemoteName = uncRoot.TrimEnd('\\') };
+            var flags = temporary ? ConnectTemporary : 0;
+            var result = WNetAddConnection2(ref resource, password ?? "", user ?? "", flags);
 
-            if (rc == 0) return (true, "连接成功");
+            if (result == 0) return (true, "连接成功");
 
-            // 1219：已有其他凭据连接，先断开再重连
-            if (rc == 1219)
+            if (result == 1219)
             {
-                try { WNetCancelConnection2(nr.lpRemoteName!, 0, true); } catch { }
-                rc = WNetAddConnection2(nr, password ?? "", user ?? "", 0);
-                if (rc == 0) return (true, "连接成功（已替换原连接）");
+                WNetCancelConnection2(resource.lpRemoteName!, 0, true);
+                result = WNetAddConnection2(ref resource, password ?? "", user ?? "", flags);
+                if (result == 0) return (true, "连接成功（已替换原连接）");
             }
 
-            return (false, TranslateError(rc));
+            return (false, TranslateError(result));
         }
         catch (Exception ex)
         {
@@ -67,7 +73,8 @@ public static class NetworkShareConnector
 
     public static void Disconnect(string uncRoot)
     {
-        try { WNetCancelConnection2(uncRoot.TrimEnd('\\'), 0, true); } catch { }
+        try { WNetCancelConnection2(uncRoot.TrimEnd('\\'), 0, true); }
+        catch { /* ignore */ }
     }
 
     private static string TranslateError(int code) => code switch
@@ -76,7 +83,7 @@ public static class NetworkShareConnector
         53 => "找不到网络路径",
         67 => "找不到网络名",
         85 => "本地设备名已在使用",
-        1219 => "同名连接冲突（可能已用其他账号连过）",
+        1219 => "同名连接冲突（可能已用其他账号连接）",
         1326 => "登录失败：用户名或密码错误",
         1327 => "账号限制：空密码账号不能登录",
         1909 => "账号已被锁定",

@@ -9,7 +9,7 @@
       "WPF_MES.Module.Reelup/1.0.0": {
         "dependencies": {
           "CommunityToolkit.Mvvm": "8.4.2",
-          "Oracle.ManagedDataAccess.Core": "23.26.400",
+          "Oracle.ManagedDataAccess.Core": "23.26.301",
           "WPF_MES.Contracts": "1.0.0",
           "WPF_MES.Shared": "1.0.0"
         },
@@ -25,7 +25,7 @@
           }
         }
       },
-      "Oracle.ManagedDataAccess.Core/23.26.400": {
+      "Oracle.ManagedDataAccess.Core/23.26.301": {
         "dependencies": {
           "System.DirectoryServices.Protocols": "8.0.2"
         },
@@ -98,12 +98,12 @@
       "path": "communitytoolkit.mvvm/8.4.2",
       "hashPath": "communitytoolkit.mvvm.8.4.2.nupkg.sha512"
     },
-    "Oracle.ManagedDataAccess.Core/23.26.400": {
+    "Oracle.ManagedDataAccess.Core/23.26.301": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-PWVJunbl2LVcdFBluW5R3678MvrTLlTrQBdXe9wR4YCauISa4zCceJ7fLHVFFiGog8/ZPxo2cY4adpVQCJf+YQ==",
-      "path": "oracle.manageddataaccess.core/23.26.400",
-      "hashPath": "oracle.manageddataaccess.core.23.26.400.nupkg.sha512"
+      "sha512": "sha512-hhl6m5sam9vWNXt4Xad+bAcB+VBMBxya16/P+R3xRMKzNVl/6ssF6HuNZNeofD+5qDaTRqhWbKjdFn65rD5KYw==",
+      "path": "oracle.manageddataaccess.core/23.26.301",
+      "hashPath": "oracle.manageddataaccess.core.23.26.301.nupkg.sha512"
     },
     "System.DirectoryServices.Protocols/8.0.2": {
       "type": "package",

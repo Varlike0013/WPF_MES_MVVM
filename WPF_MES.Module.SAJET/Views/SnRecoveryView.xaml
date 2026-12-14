@@ -17,7 +17,7 @@
             <Setter Property="GridLinesVisibility" Value="All"/>
             <Setter Property="RowHeight" Value="26"/>
             <Setter Property="Background" Value="White"/>
-            <Setter Property="AlternatingRowBackground" Value="#F8F8F8"/>
+            <Setter Property="AlternationCount" Value="2"/>
             <Setter Property="HorizontalScrollBarVisibility" Value="Auto"/>
             <Setter Property="VerticalScrollBarVisibility" Value="Auto"/>
         </Style>

@@ -1,4 +1,4 @@
-<Window x:Class="WPF_MES_MVVM.Views.NetworkLoginWindow"
+﻿<Window x:Class="WPF_MES_MVVM.Views.NetworkLoginWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="访问网络共享"
@@ -38,7 +38,7 @@
 
                 <TextBlock Text="共享路径" Style="{StaticResource Lbl}"/>
                 <TextBox x:Name="txtPath" Height="30" IsReadOnly="True"
-                         Background="#F5F5F5"
+                         Background="{StaticResource SecondaryBgBrush}"
                          Padding="8,0" VerticalContentAlignment="Center"
                          Margin="0,0,0,14"/>
 

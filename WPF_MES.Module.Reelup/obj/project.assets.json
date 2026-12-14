@@ -18,7 +18,7 @@
           "buildTransitive/CommunityToolkit.Mvvm.targets": {}
         }
       },
-      "Oracle.ManagedDataAccess.Core/23.26.400": {
+      "Oracle.ManagedDataAccess.Core/23.26.301": {
         "type": "package",
         "dependencies": {
           "System.DirectoryServices.Protocols": "8.0.2"
@@ -132,10 +132,10 @@
         "lib/netstandard2.1/CommunityToolkit.Mvvm.xml"
       ]
     },
-    "Oracle.ManagedDataAccess.Core/23.26.400": {
-      "sha512": "PWVJunbl2LVcdFBluW5R3678MvrTLlTrQBdXe9wR4YCauISa4zCceJ7fLHVFFiGog8/ZPxo2cY4adpVQCJf+YQ==",
+    "Oracle.ManagedDataAccess.Core/23.26.301": {
+      "sha512": "hhl6m5sam9vWNXt4Xad+bAcB+VBMBxya16/P+R3xRMKzNVl/6ssF6HuNZNeofD+5qDaTRqhWbKjdFn65rD5KYw==",
       "type": "package",
-      "path": "oracle.manageddataaccess.core/23.26.400",
+      "path": "oracle.manageddataaccess.core/23.26.301",
       "files": [
         ".nupkg.metadata",
         ".signature.p7s",
@@ -146,7 +146,7 @@
         "info.txt",
         "lib/net8.0/Oracle.ManagedDataAccess.dll",
         "lib/netstandard2.1/Oracle.ManagedDataAccess.dll",
-        "oracle.manageddataaccess.core.23.26.400.nupkg.sha512",
+        "oracle.manageddataaccess.core.23.26.301.nupkg.sha512",
         "oracle.manageddataaccess.core.nuspec",
         "oracle.png"
       ]
@@ -210,7 +210,7 @@
   "projectFileDependencyGroups": {
     "net10.0-windows": [
       "CommunityToolkit.Mvvm >= 8.4.2",
-      "Oracle.ManagedDataAccess.Core >= 23.26.400",
+      "Oracle.ManagedDataAccess.Core >= 23.26.301",
       "WPF_MES.Contracts >= 1.0.0",
       "WPF_MES.Shared >= 1.0.0"
     ]
@@ -275,7 +275,7 @@
           },
           "Oracle.ManagedDataAccess.Core": {
             "target": "Package",
-            "version": "[23.26.400, )"
+            "version": "[23.26.301, )"
           }
         },
         "imports": [

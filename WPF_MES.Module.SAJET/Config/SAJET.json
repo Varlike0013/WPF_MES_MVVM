@@ -1,0 +1,8 @@
+{
+  "UserId": "SAJET",
+  "Password": "tech",
+  "DataSource": "10.240.144.17:1521/SAJET",
+  "Pooling": true,
+  "MinPoolSize": 1,
+  "MaxPoolSize": 20
+}

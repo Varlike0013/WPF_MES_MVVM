@@ -5,6 +5,7 @@
     <Nullable>enable</Nullable>
     <UseWPF>true</UseWPF>
     <ImplicitUsings>enable</ImplicitUsings>
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
   </PropertyGroup>
 
   <ItemGroup>
@@ -27,11 +28,14 @@
 		<MakeDir Directories="$(HostModulesDir)" />
 
 		<ItemGroup>
-			<ModuleFiles Include="$(TargetDir)*.dll" />
-			<ModuleFiles Include="$(TargetDir)*.pdb" />
+			<ModuleFiles Include="$(TargetDir)$(AssemblyName).dll" />
+			<ModuleFiles Include="$(TargetDir)$(AssemblyName).pdb" />
+			<!-- Oracle 驱动由模块自带，不污染宿主 EXE 目录 -->
+			<ModuleFiles Include="$(TargetDir)Oracle.ManagedDataAccess.dll" />
+			<ModuleFiles Include="$(TargetDir)System.DirectoryServices.Protocols.dll" />
 		</ItemGroup>
 
-		<Copy SourceFiles="@(ModuleFiles)" DestinationFolder="$(HostModulesDir)" SkipUnchangedFiles="true" />
+		<Copy SourceFiles="@(ModuleFiles)" DestinationFolder="$(HostModulesDir)" SkipUnchangedFiles="true" ContinueOnError="WarnAndContinue" />
 	</Target>
 
 </Project>
