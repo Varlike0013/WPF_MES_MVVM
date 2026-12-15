@@ -79,7 +79,7 @@ public partial class CheckEmpViewModel : ObservableObject
         catch (Exception ex)
         {
             Logger.Error($"[EMP] Load roles failed: {ex.Message}");
-            MessageBox.Show("加载角色失败：" + ex.Message, "错误",
+            WPF_MES.Shared.ThemedMessageBox.Show("加载角色失败：" + ex.Message, "错误",
                 MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }
@@ -95,7 +95,7 @@ public partial class CheckEmpViewModel : ObservableObject
         catch (Exception ex)
         {
             Logger.Error($"[EMP] Load depts failed: {ex.Message}");
-            MessageBox.Show("加载部门失败：" + ex.Message, "错误",
+            WPF_MES.Shared.ThemedMessageBox.Show("加载部门失败：" + ex.Message, "错误",
                 MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }
@@ -132,7 +132,7 @@ public partial class CheckEmpViewModel : ObservableObject
         catch (Exception ex)
         {
             Logger.Error($"[EMP] Load roles failed: {ex.Message}");
-            MessageBox.Show("加载角色失败：" + ex.Message, "错误",
+            WPF_MES.Shared.ThemedMessageBox.Show("加载角色失败：" + ex.Message, "错误",
                 MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }
@@ -192,7 +192,7 @@ public partial class CheckEmpViewModel : ObservableObject
         catch (Exception ex)
         {
             Logger.Error($"[EMP] Search failed: {ex.Message}");
-            MessageBox.Show("查询失败：" + ex.Message, "错误",
+            WPF_MES.Shared.ThemedMessageBox.Show("查询失败：" + ex.Message, "错误",
                 MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }
@@ -204,7 +204,7 @@ public partial class CheckEmpViewModel : ObservableObject
     {
         if (SelectedEmp == null)
         {
-            MessageBox.Show("请先在员工列表中选择一位员工。", "提示",
+            WPF_MES.Shared.ThemedMessageBox.Show("请先在员工列表中选择一位员工。", "提示",
                 MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
@@ -217,13 +217,13 @@ public partial class CheckEmpViewModel : ObservableObject
         bool same = newRoleIds.SetEquals(_originalRoleIds);
         if (same)
         {
-            MessageBox.Show("权限没有变化。", "提示",
+            WPF_MES.Shared.ThemedMessageBox.Show("权限没有变化。", "提示",
                 MessageBoxButton.OK, MessageBoxImage.Information);
             return;
         }
 
         // 确认
-        var confirm = MessageBox.Show(
+        var confirm = WPF_MES.Shared.ThemedMessageBox.Show(
             $"确定要保存员工「{SelectedEmp.EmpName}」的角色权限吗？",
             "确认保存",
             MessageBoxButton.YesNo,
@@ -240,13 +240,13 @@ public partial class CheckEmpViewModel : ObservableObject
 
             _originalRoleIds = newRoleIds;
 
-            MessageBox.Show("角色权限已保存。", "成功",
+            WPF_MES.Shared.ThemedMessageBox.Show("角色权限已保存。", "成功",
                 MessageBoxButton.OK, MessageBoxImage.Information);
         }
         catch (Exception ex)
         {
             Logger.Error($"[EMP] Save roles failed: {ex.Message}");
-            MessageBox.Show("保存失败：" + ex.Message, "错误",
+            WPF_MES.Shared.ThemedMessageBox.Show("保存失败：" + ex.Message, "错误",
                 MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }
@@ -276,7 +276,7 @@ public partial class CheckEmpViewModel : ObservableObject
     {
         if (SelectedEmp == null)
         {
-            MessageBox.Show("请先在员工列表中选择一位员工。", "提示",
+            WPF_MES.Shared.ThemedMessageBox.Show("请先在员工列表中选择一位员工。", "提示",
                 MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
@@ -284,21 +284,21 @@ public partial class CheckEmpViewModel : ObservableObject
         string sourceEmpNo = CopyFromEmpNo.Trim();
         if (sourceEmpNo.Length == 0)
         {
-            MessageBox.Show("请输入要复制权限的员工工号。", "提示",
+            WPF_MES.Shared.ThemedMessageBox.Show("请输入要复制权限的员工工号。", "提示",
                 MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
 
         if (sourceEmpNo == SelectedEmp.EmpNo)
         {
-            MessageBox.Show("不能从自己复制权限。", "提示",
+            WPF_MES.Shared.ThemedMessageBox.Show("不能从自己复制权限。", "提示",
                 MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
 
         if (!CheckEmpService.ExistsEmployee(sourceEmpNo))
         {
-            MessageBox.Show($"未找到员工：{sourceEmpNo}", "提示",
+            WPF_MES.Shared.ThemedMessageBox.Show($"未找到员工：{sourceEmpNo}", "提示",
                 MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
@@ -316,7 +316,7 @@ public partial class CheckEmpViewModel : ObservableObject
         catch (Exception ex)
         {
             Logger.Error($"[EMP] Copy roles failed: {ex.Message}");
-            MessageBox.Show("复制权限失败：" + ex.Message, "错误",
+            WPF_MES.Shared.ThemedMessageBox.Show("复制权限失败：" + ex.Message, "错误",
                 MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }
@@ -328,21 +328,21 @@ public partial class CheckEmpViewModel : ObservableObject
     {
         if (string.IsNullOrWhiteSpace(EditEmpNo))
         {
-            MessageBox.Show("请输入工号。", "提示",
+            WPF_MES.Shared.ThemedMessageBox.Show("请输入工号。", "提示",
                 MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
 
         if (string.IsNullOrWhiteSpace(EditEmpName))
         {
-            MessageBox.Show("请输入姓名。", "提示",
+            WPF_MES.Shared.ThemedMessageBox.Show("请输入姓名。", "提示",
                 MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
 
         if (IsQuit && !QuitDate.HasValue)
         {
-            MessageBox.Show("已标记离职，请选择离职日期。", "提示",
+            WPF_MES.Shared.ThemedMessageBox.Show("已标记离职，请选择离职日期。", "提示",
                 MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
@@ -351,7 +351,7 @@ public partial class CheckEmpViewModel : ObservableObject
 
         string action = exists ? "修改" : "新增";
 
-        var confirm = MessageBox.Show(
+        var confirm = WPF_MES.Shared.ThemedMessageBox.Show(
             $"确定要{action}员工「{EditEmpName}」的信息吗？",
             $"确认{action}",
             MessageBoxButton.YesNo,
@@ -372,7 +372,7 @@ public partial class CheckEmpViewModel : ObservableObject
 
             Logger.Info($"[EMP] Save info OK: {EditEmpNo}, affected={affected}");
 
-            MessageBox.Show($"{action}成功。", "提示",
+            WPF_MES.Shared.ThemedMessageBox.Show($"{action}成功。", "提示",
                 MessageBoxButton.OK, MessageBoxImage.Information);
 
             // 刷新员工列表
@@ -382,7 +382,7 @@ public partial class CheckEmpViewModel : ObservableObject
         catch (Exception ex)
         {
             Logger.Error($"[EMP] Save info failed: {ex.Message}");
-            MessageBox.Show($"{action}失败：" + ex.Message, "错误",
+            WPF_MES.Shared.ThemedMessageBox.Show($"{action}失败：" + ex.Message, "错误",
                 MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }

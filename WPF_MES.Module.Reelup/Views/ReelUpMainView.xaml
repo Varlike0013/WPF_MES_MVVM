@@ -1,4 +1,4 @@
-<UserControl x:Class="WPF_MES.Module.ReelUp.Views.ReelUpMainView"
+﻿<UserControl x:Class="WPF_MES.Module.ReelUp.Views.ReelUpMainView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              FontFamily="Microsoft YaHei" FontSize="13">
@@ -46,7 +46,7 @@
 
                     <!-- 左侧树形导航 -->
                     <Border Grid.Column="0" Background="{StaticResource CardBackgroundBrush}"
-                            BorderBrush="{StaticResource CardBorderBrush}" BorderThickness="1" CornerRadius="4" Margin="0,0,10,0">
+                            BorderBrush="{StaticResource CardBorderBrush}" BorderThickness="{StaticResource CardBorderThickness}" CornerRadius="{StaticResource CardCornerRadius}" Margin="0,0,10,0">
                         <Grid>
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="Auto"/>
@@ -127,7 +127,7 @@
 
                         <!-- 实时通讯记录 -->
                         <Border Grid.Row="0" Background="{StaticResource CardBackgroundBrush}"
-                                BorderBrush="{StaticResource CardBorderBrush}" BorderThickness="1" CornerRadius="4">
+                                BorderBrush="{StaticResource CardBorderBrush}" BorderThickness="{StaticResource CardBorderThickness}" CornerRadius="{StaticResource CardCornerRadius}">
                             <DataGrid ItemsSource="{Binding ReelUpLogs}" Style="{StaticResource DataGridStyle}" IsReadOnly="True" BorderThickness="0">
                                 <DataGrid.Columns>
                                     <DataGridTextColumn Header="时间" Binding="{Binding StrTime}" Width="150"/>
@@ -141,7 +141,7 @@
 
                         <!-- 下方配置表 -->
                         <Border Grid.Row="1" Background="{StaticResource CardBackgroundBrush}"
-                                BorderBrush="{StaticResource CardBorderBrush}" BorderThickness="1" CornerRadius="4" Margin="0,10,0,0">
+                                BorderBrush="{StaticResource CardBorderBrush}" BorderThickness="{StaticResource CardBorderThickness}" CornerRadius="{StaticResource CardCornerRadius}" Margin="0,10,0,0">
                             <DataGrid ItemsSource="{Binding ReelUpConfigs}" Style="{StaticResource DataGridStyle}" IsReadOnly="True" BorderThickness="0">
                                 <DataGrid.Columns>
                                     <DataGridTextColumn Header="业务组" Binding="{Binding Group}" Width="100"/>
@@ -159,7 +159,7 @@
             <TabItem Header="投入产出监控">
                 <Grid Margin="0,10,0,0">
                     <Border Background="{StaticResource CardBackgroundBrush}"
-                            BorderBrush="{StaticResource CardBorderBrush}" BorderThickness="1" CornerRadius="4">
+                            BorderBrush="{StaticResource CardBorderBrush}" BorderThickness="{StaticResource CardBorderThickness}" CornerRadius="{StaticResource CardCornerRadius}">
                         <DataGrid ItemsSource="{Binding IoLogs}" Style="{StaticResource DataGridStyle}" IsReadOnly="True" BorderThickness="0">
                             <DataGrid.Columns>
                                 <DataGridTextColumn Header="时间" Binding="{Binding StrTime}" Width="150"/>
@@ -176,7 +176,7 @@
             <!-- Tab 3: 设置 (仅开发者可见) -->
             <TabItem Header="设置" Visibility="{Binding IsDeveloper, Converter={StaticResource BooleanToVisibilityConverter}}">
                 <Border Background="{StaticResource CardBackgroundBrush}"
-                        BorderBrush="{StaticResource CardBorderBrush}" BorderThickness="1" CornerRadius="4" Margin="10" Padding="30">
+                        BorderBrush="{StaticResource CardBorderBrush}" BorderThickness="{StaticResource CardBorderThickness}" CornerRadius="{StaticResource CardCornerRadius}" Margin="10" Padding="30">
                     <Grid Width="600" HorizontalAlignment="Left">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="150"/>

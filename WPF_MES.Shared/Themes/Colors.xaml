@@ -24,6 +24,8 @@
     <SolidColorBrush x:Key="PageBackgroundBrush"    Color="{Binding PageBackgroundColor, Source={x:Static theme:ThemePalette.Current}}" />
     <SolidColorBrush x:Key="CardBackgroundBrush"    Color="{Binding CardBackgroundColor, Source={x:Static theme:ThemePalette.Current}}" />
     <SolidColorBrush x:Key="CardBorderBrush"        Color="{Binding CardBorderColor, Source={x:Static theme:ThemePalette.Current}}" />
+    <Thickness x:Key="CardBorderThickness">2</Thickness>
+    <CornerRadius x:Key="CardCornerRadius">8</CornerRadius>
     <SolidColorBrush x:Key="GridLineBrush"          Color="{Binding GridLineColor, Source={x:Static theme:ThemePalette.Current}}" />
     <SolidColorBrush x:Key="SecondaryBgBrush"       Color="{Binding SecondaryBgColor, Source={x:Static theme:ThemePalette.Current}}" />
     <SolidColorBrush x:Key="SecondaryHoverBrush"    Color="{Binding SecondaryHoverColor, Source={x:Static theme:ThemePalette.Current}}" />

@@ -60,7 +60,7 @@ public partial class MaterialErpViewModel : ObservableObject
         string wo = SearchText.Trim();
         if (wo.Length == 0)
         {
-            MessageBox.Show("请输入工单号或者料号。", "提示",
+            WPF_MES.Shared.ThemedMessageBox.Show("请输入工单号或者料号。", "提示",
                 MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
@@ -77,14 +77,14 @@ public partial class MaterialErpViewModel : ObservableObject
 
             if (list.Count == 0)
             {
-                MessageBox.Show("未找到该物料信息。", "提示",
+                WPF_MES.Shared.ThemedMessageBox.Show("未找到该物料信息。", "提示",
                     MessageBoxButton.OK, MessageBoxImage.Information);
             }
         }
         catch (Exception ex)
         {
             Logger.Error($"[ERP] Search failed: {ex.Message}");
-            MessageBox.Show("查询失败：" + ex.Message, "错误",
+            WPF_MES.Shared.ThemedMessageBox.Show("查询失败：" + ex.Message, "错误",
                 MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }
@@ -102,13 +102,13 @@ public partial class MaterialErpViewModel : ObservableObject
 
         if (wo.Length == 0 || desc.Length == 0 || kpart.Length == 0)
         {
-            MessageBox.Show("工单/料号、描述、关键件号均不能为空。", "输入错误",
+            WPF_MES.Shared.ThemedMessageBox.Show("工单/料号、描述、关键件号均不能为空。", "输入错误",
                 MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
 
         // 确认
-        var confirm = MessageBox.Show(
+        var confirm = WPF_MES.Shared.ThemedMessageBox.Show(
             $"确定要添加以下物料信息吗？\n\n" +
             $"工单：{wo}\n" +
             $"ECS料号：{ecsPn}\n" +
@@ -129,7 +129,7 @@ public partial class MaterialErpViewModel : ObservableObject
 
             if (result == "OK")
             {
-                MessageBox.Show("物料信息已添加。", "成功",
+                WPF_MES.Shared.ThemedMessageBox.Show("物料信息已添加。", "成功",
                     MessageBoxButton.OK, MessageBoxImage.Information);
 
                 // 清空编辑区
@@ -142,14 +142,14 @@ public partial class MaterialErpViewModel : ObservableObject
             }
             else
             {
-                MessageBox.Show($"添加失败：{result}", "提示",
+                WPF_MES.Shared.ThemedMessageBox.Show($"添加失败：{result}", "提示",
                     MessageBoxButton.OK, MessageBoxImage.Warning);
             }
         }
         catch (Exception ex)
         {
             Logger.Error($"[ERP] Add failed: {ex.Message}");
-            MessageBox.Show("添加失败：" + ex.Message, "错误",
+            WPF_MES.Shared.ThemedMessageBox.Show("添加失败：" + ex.Message, "错误",
                 MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }
@@ -161,7 +161,7 @@ public partial class MaterialErpViewModel : ObservableObject
     {
         if (SelectedItem == null)
         {
-            MessageBox.Show("请先选择要删除的记录。", "提示",
+            WPF_MES.Shared.ThemedMessageBox.Show("请先选择要删除的记录。", "提示",
                 MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
@@ -172,13 +172,13 @@ public partial class MaterialErpViewModel : ObservableObject
 
         if (wo.Length == 0)
         {
-            MessageBox.Show("工单号为空，无法删除。", "错误",
+            WPF_MES.Shared.ThemedMessageBox.Show("工单号为空，无法删除。", "错误",
                 MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
 
         // 确认
-        var confirm = MessageBox.Show(
+        var confirm = WPF_MES.Shared.ThemedMessageBox.Show(
             $"确定要删除工单 {wo} 的物料记录吗？\n\n" +
             $"ECS料号：{ecsPn}\n" +
             $"料件号：{kpart}",
@@ -197,12 +197,12 @@ public partial class MaterialErpViewModel : ObservableObject
 
             if (affected == 0)
             {
-                MessageBox.Show("未找到匹配的记录，可能已被删除。", "提示",
+                WPF_MES.Shared.ThemedMessageBox.Show("未找到匹配的记录，可能已被删除。", "提示",
                     MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
 
-            MessageBox.Show($"已删除 {affected} 条记录。", "成功",
+            WPF_MES.Shared.ThemedMessageBox.Show($"已删除 {affected} 条记录。", "成功",
                 MessageBoxButton.OK, MessageBoxImage.Information);
 
             // 清空编辑区
@@ -215,7 +215,7 @@ public partial class MaterialErpViewModel : ObservableObject
         catch (Exception ex)
         {
             Logger.Error($"[ERP] Delete failed: {ex.Message}");
-            MessageBox.Show("删除失败：" + ex.Message, "错误",
+            WPF_MES.Shared.ThemedMessageBox.Show("删除失败：" + ex.Message, "错误",
                 MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }

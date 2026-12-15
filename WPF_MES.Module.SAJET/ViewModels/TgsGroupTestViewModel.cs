@@ -145,7 +145,7 @@ public partial class TgsGroupTestViewModel : ObservableObject
         catch (Exception ex)
         {
             Logger.Error($"[TGSTEST] Load lines failed: {ex.Message}");
-            MessageBox.Show("加载产线失败：" + ex.Message, "错误",
+            WPF_MES.Shared.ThemedMessageBox.Show("加载产线失败：" + ex.Message, "错误",
                 MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }
@@ -158,21 +158,21 @@ public partial class TgsGroupTestViewModel : ObservableObject
         string idStr = InputGroupId.Trim();
         if (idStr.Length == 0)
         {
-            MessageBox.Show("请输入行为ID。", "提示",
+            WPF_MES.Shared.ThemedMessageBox.Show("请输入行为ID。", "提示",
                 MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
 
         if (!int.TryParse(idStr, out int groupId))
         {
-            MessageBox.Show("请输入有效的数字。", "输入错误",
+            WPF_MES.Shared.ThemedMessageBox.Show("请输入有效的数字。", "输入错误",
                 MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
 
         if (SelectedTerminal == null)
         {
-            MessageBox.Show("请先选择终端。", "提示",
+            WPF_MES.Shared.ThemedMessageBox.Show("请先选择终端。", "提示",
                 MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
@@ -186,7 +186,7 @@ public partial class TgsGroupTestViewModel : ObservableObject
 
             if (jobs.Count == 0)
             {
-                MessageBox.Show("未找到匹配的记录。", "提示",
+                WPF_MES.Shared.ThemedMessageBox.Show("未找到匹配的记录。", "提示",
                     MessageBoxButton.OK, MessageBoxImage.Information);
                 return;
             }
@@ -215,7 +215,7 @@ public partial class TgsGroupTestViewModel : ObservableObject
         catch (Exception ex)
         {
             Logger.Error($"[TGSTEST] LoadGroup failed: {ex.Message}");
-            MessageBox.Show("查询失败：" + ex.Message, "错误",
+            WPF_MES.Shared.ThemedMessageBox.Show("查询失败：" + ex.Message, "错误",
                 MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }
@@ -227,14 +227,14 @@ public partial class TgsGroupTestViewModel : ObservableObject
     {
         if (_groupJobs.Count == 0)
         {
-            MessageBox.Show("请先查询数据。", "提示",
+            WPF_MES.Shared.ThemedMessageBox.Show("请先查询数据。", "提示",
                 MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
 
         if (_currentStep >= _maxStep)
         {
-            MessageBox.Show("所有步骤已执行完毕。", "完成",
+            WPF_MES.Shared.ThemedMessageBox.Show("所有步骤已执行完毕。", "完成",
                 MessageBoxButton.OK, MessageBoxImage.Information);
             return;
         }
@@ -271,7 +271,7 @@ public partial class TgsGroupTestViewModel : ObservableObject
         if (_currentStep >= _maxStep)
         {
             UpdateStepDisplay();
-            MessageBox.Show("所有步骤已执行完毕。", "完成",
+            WPF_MES.Shared.ThemedMessageBox.Show("所有步骤已执行完毕。", "完成",
                 MessageBoxButton.OK, MessageBoxImage.Information);
             return;
         }

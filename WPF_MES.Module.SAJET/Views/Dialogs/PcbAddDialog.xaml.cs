@@ -64,7 +64,7 @@ public partial class PcbAddDialog : Window
         // 校验
         if (string.IsNullOrEmpty(StrSmtsn) && string.IsNullOrEmpty(PcbQrcode))
         {
-            MessageBox.Show("SN和二维码不能为空。", "输入错误",
+            WPF_MES.Shared.ThemedMessageBox.Show("SN和二维码不能为空。", "输入错误",
                 MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
@@ -79,7 +79,7 @@ public partial class PcbAddDialog : Window
 
                 if (!dt.HasValue)
                 {
-                    MessageBox.Show("创建时间无效，请检查序列号。", "错误",
+                    WPF_MES.Shared.ThemedMessageBox.Show("创建时间无效，请检查序列号。", "错误",
                         MessageBoxButton.OK, MessageBoxImage.Error);
                     return;
                 }
@@ -88,7 +88,7 @@ public partial class PcbAddDialog : Window
             }
             catch (Exception ex)
             {
-                MessageBox.Show("查询创建时间失败：" + ex.Message, "错误",
+                WPF_MES.Shared.ThemedMessageBox.Show("查询创建时间失败：" + ex.Message, "错误",
                     MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }

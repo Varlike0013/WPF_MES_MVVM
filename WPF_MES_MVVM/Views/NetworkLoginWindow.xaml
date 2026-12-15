@@ -26,8 +26,8 @@
     <Grid Background="{StaticResource PageBackgroundBrush}">
         <Border Background="{StaticResource CardBackgroundBrush}"
                 BorderBrush="{StaticResource CardBorderBrush}"
-                BorderThickness="1"
-                CornerRadius="6"
+                BorderThickness="{StaticResource CardBorderThickness}"
+                CornerRadius="{StaticResource CardCornerRadius}"
                 Margin="16" Padding="20"
                 Effect="{StaticResource SoftShadow}">
             <StackPanel>

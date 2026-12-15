@@ -147,7 +147,7 @@ namespace WPF_MES.Module.SAJET.Views {
                 return;
             }
             _contentLoaded = true;
-            System.Uri resourceLocater = new System.Uri(("/WPF_MES.Module.SAJET;V26.12.14.1953;component/views/dialogs/reworkconfirmdialog." +
+            System.Uri resourceLocater = new System.Uri(("/WPF_MES.Module.SAJET;V26.12.15.1543;component/views/dialogs/reworkconfirmdialog." +
                     "xaml"), System.UriKind.Relative);
             
             #line 1 "..\..\..\..\..\Views\Dialogs\ReworkConfirmDialog.xaml"

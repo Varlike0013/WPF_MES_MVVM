@@ -78,7 +78,7 @@ public partial class PcbQrCodeViewModel : ObservableObject
     {
         if (SelectedInputType == null)
         {
-            MessageBox.Show("请选择输入类型。", "提示",
+            WPF_MES.Shared.ThemedMessageBox.Show("请选择输入类型。", "提示",
                 MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
@@ -86,7 +86,7 @@ public partial class PcbQrCodeViewModel : ObservableObject
         string text = InputText.Trim();
         if (text.Length == 0)
         {
-            MessageBox.Show("不能为空。", "输入错误",
+            WPF_MES.Shared.ThemedMessageBox.Show("不能为空。", "输入错误",
                 MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
@@ -104,7 +104,7 @@ public partial class PcbQrCodeViewModel : ObservableObject
 
             if (!exists)
             {
-                MessageBox.Show($"{SelectedInputType.Display}不存在。", "输入错误",
+                WPF_MES.Shared.ThemedMessageBox.Show($"{SelectedInputType.Display}不存在。", "输入错误",
                     MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
@@ -112,7 +112,7 @@ public partial class PcbQrCodeViewModel : ObservableObject
         catch (Exception ex)
         {
             Logger.Error($"[PCB] Check exists failed: {ex.Message}");
-            MessageBox.Show("校验失败：" + ex.Message, "错误",
+            WPF_MES.Shared.ThemedMessageBox.Show("校验失败：" + ex.Message, "错误",
                 MessageBoxButton.OK, MessageBoxImage.Error);
             return;
         }
@@ -120,7 +120,7 @@ public partial class PcbQrCodeViewModel : ObservableObject
         // 去重
         if (_conditions.Exists(SelectedInputType.Type, text))
         {
-            MessageBox.Show("该条件已存在。", "提示",
+            WPF_MES.Shared.ThemedMessageBox.Show("该条件已存在。", "提示",
                 MessageBoxButton.OK, MessageBoxImage.Information);
             InputText = string.Empty;
             return;
@@ -187,7 +187,7 @@ public partial class PcbQrCodeViewModel : ObservableObject
         catch (Exception ex)
         {
             Logger.Error($"[PCB] Search failed: {ex.Message}");
-            MessageBox.Show("查询失败：" + ex.Message, "错误",
+            WPF_MES.Shared.ThemedMessageBox.Show("查询失败：" + ex.Message, "错误",
                 MessageBoxButton.OK, MessageBoxImage.Error);
             ResultItems.Clear();
             StatusMessage = "查询失败";
@@ -207,7 +207,7 @@ public partial class PcbQrCodeViewModel : ObservableObject
         if (dialog.ShowDialog() != true) return;
 
         // 确认
-        var confirm = MessageBox.Show(
+        var confirm = WPF_MES.Shared.ThemedMessageBox.Show(
             $"确认插入以下记录？\n\n" +
             $"ECS零件号：{dialog.EcsPartNo}\n" +
             $"PCB客户PN：{dialog.PcbCustPn}\n" +
@@ -234,7 +234,7 @@ public partial class PcbQrCodeViewModel : ObservableObject
             Logger.Info($"[PCB] Add: sn={dialog.StrSmtsn}, qr={dialog.PcbQrcode}, " +
                         $"affected={affected}");
 
-            MessageBox.Show("记录已添加。", "成功",
+            WPF_MES.Shared.ThemedMessageBox.Show("记录已添加。", "成功",
                 MessageBoxButton.OK, MessageBoxImage.Information);
 
             // 刷新
@@ -244,7 +244,7 @@ public partial class PcbQrCodeViewModel : ObservableObject
         catch (Exception ex)
         {
             Logger.Error($"[PCB] Add failed: {ex.Message}");
-            MessageBox.Show("添加失败：" + ex.Message, "错误",
+            WPF_MES.Shared.ThemedMessageBox.Show("添加失败：" + ex.Message, "错误",
                 MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }
@@ -259,12 +259,12 @@ public partial class PcbQrCodeViewModel : ObservableObject
 
         if (strSmtsn.Length == 0 || qrcode.Length == 0)
         {
-            MessageBox.Show("STR SMTSN 和 PCB 二维码不能为空。", "输入错误",
+            WPF_MES.Shared.ThemedMessageBox.Show("STR SMTSN 和 PCB 二维码不能为空。", "输入错误",
                 MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
 
-        var confirm = MessageBox.Show(
+        var confirm = WPF_MES.Shared.ThemedMessageBox.Show(
             $"确定要更新 SN [{strSmtsn}] 的记录吗？",
             "确认修改",
             MessageBoxButton.YesNo,
@@ -285,12 +285,12 @@ public partial class PcbQrCodeViewModel : ObservableObject
 
             if (affected == 0)
             {
-                MessageBox.Show("未找到匹配的记录，可能已被修改或删除。", "提示",
+                WPF_MES.Shared.ThemedMessageBox.Show("未找到匹配的记录，可能已被修改或删除。", "提示",
                     MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
 
-            MessageBox.Show($"已更新 {affected} 条记录。", "成功",
+            WPF_MES.Shared.ThemedMessageBox.Show($"已更新 {affected} 条记录。", "成功",
                 MessageBoxButton.OK, MessageBoxImage.Information);
 
             Search();
@@ -298,7 +298,7 @@ public partial class PcbQrCodeViewModel : ObservableObject
         catch (Exception ex)
         {
             Logger.Error($"[PCB] Update failed: {ex.Message}");
-            MessageBox.Show("修改失败：" + ex.Message, "错误",
+            WPF_MES.Shared.ThemedMessageBox.Show("修改失败：" + ex.Message, "错误",
                 MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }
@@ -310,7 +310,7 @@ public partial class PcbQrCodeViewModel : ObservableObject
     {
         if (_conditions.IsEmpty)
         {
-            MessageBox.Show("请先添加查询条件。", "提示",
+            WPF_MES.Shared.ThemedMessageBox.Show("请先添加查询条件。", "提示",
                 MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
@@ -327,7 +327,7 @@ public partial class PcbQrCodeViewModel : ObservableObject
         if (reworks.Count > 0)
             condDesc.Add($"重工号：{string.Join(", ", reworks)}");
 
-        var confirm = MessageBox.Show(
+        var confirm = WPF_MES.Shared.ThemedMessageBox.Show(
             $"确定要删除符合条件的记录吗？\n\n" +
             string.Join("\n", condDesc) + "\n\n" +
             "此操作不可撤销！",
@@ -345,12 +345,12 @@ public partial class PcbQrCodeViewModel : ObservableObject
 
             if (affected == 0)
             {
-                MessageBox.Show("未找到匹配的记录。", "提示",
+                WPF_MES.Shared.ThemedMessageBox.Show("未找到匹配的记录。", "提示",
                     MessageBoxButton.OK, MessageBoxImage.Information);
                 return;
             }
 
-            MessageBox.Show($"已删除 {affected} 条记录。", "成功",
+            WPF_MES.Shared.ThemedMessageBox.Show($"已删除 {affected} 条记录。", "成功",
                 MessageBoxButton.OK, MessageBoxImage.Information);
 
             Search();
@@ -358,7 +358,7 @@ public partial class PcbQrCodeViewModel : ObservableObject
         catch (Exception ex)
         {
             Logger.Error($"[PCB] DeleteAll failed: {ex.Message}");
-            MessageBox.Show("删除失败：" + ex.Message, "错误",
+            WPF_MES.Shared.ThemedMessageBox.Show("删除失败：" + ex.Message, "错误",
                 MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }

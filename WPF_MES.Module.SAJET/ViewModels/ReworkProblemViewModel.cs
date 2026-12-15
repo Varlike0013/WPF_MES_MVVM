@@ -229,7 +229,7 @@ public partial class ReworkProblemViewModel : ObservableObject, IDisposable
 
         if (string.IsNullOrWhiteSpace(InputEmpSfis))
         {
-            MessageBox.Show("请输入处理人姓名。", "提示", MessageBoxButton.OK, MessageBoxImage.Warning);
+            WPF_MES.Shared.ThemedMessageBox.Show("请输入处理人姓名。", "提示", MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
 
@@ -238,7 +238,7 @@ public partial class ReworkProblemViewModel : ObservableObject, IDisposable
             ? "\n附加参数：" + string.Join(" | ", ConditionItems.Select(c => $"{c.TypeName}:{c.Value}"))
             : "";
 
-        var confirm = MessageBox.Show(
+        var confirm = WPF_MES.Shared.ThemedMessageBox.Show(
             $"确定将序号 {SelectedProblem.SerialNumber} 标记为处理完成吗？\n\n" +
             (ConditionItems.Count > 0 ? $"\n附加参数：{string.Join(" | ", ConditionItems.Select(c => $"{c.TypeName}:{c.Value}"))}" : ""),
             "确认处理", MessageBoxButton.YesNo, MessageBoxImage.Question);
@@ -252,7 +252,7 @@ public partial class ReworkProblemViewModel : ObservableObject, IDisposable
             int rows = 0;
             if (rows > 0)
             {
-                MessageBox.Show("处理成功！", "提示", MessageBoxButton.OK, MessageBoxImage.Information);
+                WPF_MES.Shared.ThemedMessageBox.Show("处理成功！", "提示", MessageBoxButton.OK, MessageBoxImage.Information);
 
                 // 从列表中移除已处理的项
                 var item = SelectedProblem;
@@ -261,12 +261,12 @@ public partial class ReworkProblemViewModel : ObservableObject, IDisposable
             }
             else
             {
-                MessageBox.Show("更新失败，未找到该记录或已被其他人处理。", "错误", MessageBoxButton.OK, MessageBoxImage.Error);
+                WPF_MES.Shared.ThemedMessageBox.Show("更新失败，未找到该记录或已被其他人处理。", "错误", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
         catch (Exception ex)
         {
-            MessageBox.Show("处理失败：" + ex.Message, "错误", MessageBoxButton.OK, MessageBoxImage.Error);
+            WPF_MES.Shared.ThemedMessageBox.Show("处理失败：" + ex.Message, "错误", MessageBoxButton.OK, MessageBoxImage.Error);
             Logger.Error($"[REWORK-AUTO] 提交失败: {ex.Message}");
         }
     }

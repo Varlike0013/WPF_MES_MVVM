@@ -81,7 +81,7 @@ public partial class ClearKeyPartsViewModel : ObservableObject
     {
         if (SelectedInputType == null)
         {
-            MessageBox.Show("请选择输入类型。", "提示",
+            WPF_MES.Shared.ThemedMessageBox.Show("请选择输入类型。", "提示",
                 MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
@@ -89,7 +89,7 @@ public partial class ClearKeyPartsViewModel : ObservableObject
         string text = InputText.Trim();
         if (text.Length == 0)
         {
-            MessageBox.Show("不能为空。", "输入错误",
+            WPF_MES.Shared.ThemedMessageBox.Show("不能为空。", "输入错误",
                 MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
@@ -107,7 +107,7 @@ public partial class ClearKeyPartsViewModel : ObservableObject
 
             if (!exists)
             {
-                MessageBox.Show($"{SelectedInputType.Display} 不存在。", "输入错误",
+                WPF_MES.Shared.ThemedMessageBox.Show($"{SelectedInputType.Display} 不存在。", "输入错误",
                     MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
@@ -115,7 +115,7 @@ public partial class ClearKeyPartsViewModel : ObservableObject
         catch (Exception ex)
         {
             Logger.Error($"[CLEAR-KP] Check exists failed: {ex.Message}");
-            MessageBox.Show("校验失败：" + ex.Message, "错误",
+            WPF_MES.Shared.ThemedMessageBox.Show("校验失败：" + ex.Message, "错误",
                 MessageBoxButton.OK, MessageBoxImage.Error);
             return;
         }
@@ -123,7 +123,7 @@ public partial class ClearKeyPartsViewModel : ObservableObject
         // 去重
         if (_conditions.Exists(SelectedInputType.Type, text))
         {
-            MessageBox.Show("该条件已存在。", "提示",
+            WPF_MES.Shared.ThemedMessageBox.Show("该条件已存在。", "提示",
                 MessageBoxButton.OK, MessageBoxImage.Information);
             InputText = string.Empty;
             return;
@@ -197,7 +197,7 @@ public partial class ClearKeyPartsViewModel : ObservableObject
         catch (Exception ex)
         {
             Logger.Error($"[CLEAR-KP] Search failed: {ex.Message}");
-            MessageBox.Show("查询失败：" + ex.Message, "错误",
+            WPF_MES.Shared.ThemedMessageBox.Show("查询失败：" + ex.Message, "错误",
                 MessageBoxButton.OK, MessageBoxImage.Error);
             ResultItems.Clear();
             StatusMessage = "查询失败";
@@ -212,7 +212,7 @@ public partial class ClearKeyPartsViewModel : ObservableObject
         string sn = InputSn.Trim();
         if (sn.Length == 0)
         {
-            MessageBox.Show("请输入序列号。", "提示",
+            WPF_MES.Shared.ThemedMessageBox.Show("请输入序列号。", "提示",
                 MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
@@ -229,7 +229,7 @@ public partial class ClearKeyPartsViewModel : ObservableObject
 
             if (ProcessList.Count == 0)
             {
-                MessageBox.Show($"未找到 SN [{sn}] 的关键件记录。", "提示",
+                WPF_MES.Shared.ThemedMessageBox.Show($"未找到 SN [{sn}] 的关键件记录。", "提示",
                     MessageBoxButton.OK, MessageBoxImage.Information);
                 return;
             }
@@ -240,7 +240,7 @@ public partial class ClearKeyPartsViewModel : ObservableObject
         catch (Exception ex)
         {
             Logger.Error($"[CLEAR-KP] Load sn detail failed: {ex.Message}");
-            MessageBox.Show("加载失败：" + ex.Message, "错误",
+            WPF_MES.Shared.ThemedMessageBox.Show("加载失败：" + ex.Message, "错误",
                 MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }
@@ -252,7 +252,7 @@ public partial class ClearKeyPartsViewModel : ObservableObject
     {
         if (SelectedProcess == null)
         {
-            MessageBox.Show("请先选择一个工序。", "提示",
+            WPF_MES.Shared.ThemedMessageBox.Show("请先选择一个工序。", "提示",
                 MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
@@ -260,20 +260,20 @@ public partial class ClearKeyPartsViewModel : ObservableObject
         string newItemSn = EditItemPartSn.Trim();
         if (newItemSn.Length == 0)
         {
-            MessageBox.Show("关键件序列号不能为空。", "提示",
+            WPF_MES.Shared.ThemedMessageBox.Show("关键件序列号不能为空。", "提示",
                 MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
 
         if (newItemSn == SelectedProcess.ItemPartSn)
         {
-            MessageBox.Show("内容未修改。", "提示",
+            WPF_MES.Shared.ThemedMessageBox.Show("内容未修改。", "提示",
                 MessageBoxButton.OK, MessageBoxImage.Information);
             return;
         }
 
         // 确认
-        var confirm = MessageBox.Show(
+        var confirm = WPF_MES.Shared.ThemedMessageBox.Show(
             $"确定要修改关键件序列号吗？\n\n" +
             $"序列号：{SelectedProcess.SerialNumber}\n" +
             $"关键件SN：{SelectedProcess.ItemPartSn} → {newItemSn}",
@@ -290,7 +290,7 @@ public partial class ClearKeyPartsViewModel : ObservableObject
 
             if (affected == 0)
             {
-                MessageBox.Show("未找到匹配记录，更新失败（可能已被他人修改）。",
+                WPF_MES.Shared.ThemedMessageBox.Show("未找到匹配记录，更新失败（可能已被他人修改）。",
                     "提示", MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
@@ -298,7 +298,7 @@ public partial class ClearKeyPartsViewModel : ObservableObject
             Logger.Info($"[CLEAR-KP] Update OK: {SelectedProcess.SerialNumber}, " +
                         $"{SelectedProcess.ItemPartSn} -> {newItemSn}");
 
-            MessageBox.Show($"修改成功。\n\n影响 {affected} 条记录。", "提示",
+            WPF_MES.Shared.ThemedMessageBox.Show($"修改成功。\n\n影响 {affected} 条记录。", "提示",
                 MessageBoxButton.OK, MessageBoxImage.Information);
 
             // 更新本地对象 + UI
@@ -311,7 +311,7 @@ public partial class ClearKeyPartsViewModel : ObservableObject
         catch (Exception ex)
         {
             Logger.Error($"[CLEAR-KP] Update failed: {ex.Message}");
-            MessageBox.Show("修改失败：" + ex.Message, "错误",
+            WPF_MES.Shared.ThemedMessageBox.Show("修改失败：" + ex.Message, "错误",
                 MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }
@@ -323,7 +323,7 @@ public partial class ClearKeyPartsViewModel : ObservableObject
     {
         if (_conditions.IsEmpty)
         {
-            MessageBox.Show("请先添加查询条件。", "提示",
+            WPF_MES.Shared.ThemedMessageBox.Show("请先添加查询条件。", "提示",
                 MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
@@ -332,13 +332,13 @@ public partial class ClearKeyPartsViewModel : ObservableObject
         var selected = ResultItems.Where(x => x.IsChecked).ToList();
         if (selected.Count == 0)
         {
-            MessageBox.Show("请勾选要删除的行。", "提示",
+            WPF_MES.Shared.ThemedMessageBox.Show("请勾选要删除的行。", "提示",
                 MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
 
         // 确认
-        var confirm = MessageBox.Show(
+        var confirm = WPF_MES.Shared.ThemedMessageBox.Show(
             $"确定要删除 {selected.Count} 条工单-工序组合下的关键件吗？\n\n" +
             $"删除前会自动备份。",
             "确认删除",
@@ -355,7 +355,7 @@ public partial class ClearKeyPartsViewModel : ObservableObject
 
             Logger.Info($"[CLEAR-KP] DeleteAll OK: {selected.Count} items, affected={affected}");
 
-            MessageBox.Show($"删除成功。\n\n共影响 {affected} 条记录。", "提示",
+            WPF_MES.Shared.ThemedMessageBox.Show($"删除成功。\n\n共影响 {affected} 条记录。", "提示",
                 MessageBoxButton.OK, MessageBoxImage.Information);
 
             // 重新查询刷新
@@ -364,7 +364,7 @@ public partial class ClearKeyPartsViewModel : ObservableObject
         catch (Exception ex)
         {
             Logger.Error($"[CLEAR-KP] DeleteAll failed: {ex.Message}");
-            MessageBox.Show("删除失败：" + ex.Message, "错误",
+            WPF_MES.Shared.ThemedMessageBox.Show("删除失败：" + ex.Message, "错误",
                 MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }

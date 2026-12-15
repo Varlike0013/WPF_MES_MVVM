@@ -72,7 +72,7 @@ public partial class ReworkQuestionViewModel : ObservableObject
         catch (Exception ex)
         {
             Logger.Error($"[RQ] Search failed: {ex.Message}");
-            MessageBox.Show("查询失败：" + ex.Message, "错误",
+            WPF_MES.Shared.ThemedMessageBox.Show("查询失败：" + ex.Message, "错误",
                 MessageBoxButton.OK, MessageBoxImage.Error);
             ResultItems.Clear();
             StatusMessage = "查询失败";
@@ -87,7 +87,7 @@ public partial class ReworkQuestionViewModel : ObservableObject
         // 1. 必须有选中行
         if (SelectedItem == null)
         {
-            MessageBox.Show("请先选择一条记录。", "选择错误",
+            WPF_MES.Shared.ThemedMessageBox.Show("请先选择一条记录。", "选择错误",
                 MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
@@ -101,13 +101,13 @@ public partial class ReworkQuestionViewModel : ObservableObject
         string empNo = CurrentUser.UserNo;
         if (string.IsNullOrEmpty(empNo))
         {
-            MessageBox.Show("无法获取当前用户信息。", "错误",
+            WPF_MES.Shared.ThemedMessageBox.Show("无法获取当前用户信息。", "错误",
                 MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
 
         // 4. 确认
-        var confirm = MessageBox.Show(
+        var confirm = WPF_MES.Shared.ThemedMessageBox.Show(
             $"确定要回复记录 {SelectedItem.NumberIndex} 为 {reply} 吗？",
             "确认", MessageBoxButton.YesNo, MessageBoxImage.Question);
 
@@ -124,12 +124,12 @@ public partial class ReworkQuestionViewModel : ObservableObject
 
             if (affected == 0)
             {
-                MessageBox.Show("未找到对应的记录，更新失败。", "更新结果",
+                WPF_MES.Shared.ThemedMessageBox.Show("未找到对应的记录，更新失败。", "更新结果",
                     MessageBoxButton.OK, MessageBoxImage.Information);
                 return;
             }
 
-            MessageBox.Show("已成功更新记录。", "成功",
+            WPF_MES.Shared.ThemedMessageBox.Show("已成功更新记录。", "成功",
                 MessageBoxButton.OK, MessageBoxImage.Information);
 
             ReplyText = string.Empty;
@@ -138,7 +138,7 @@ public partial class ReworkQuestionViewModel : ObservableObject
         catch (Exception ex)
         {
             Logger.Error($"[RQ] Reply failed: {ex.Message}");
-            MessageBox.Show("回复失败：" + ex.Message, "错误",
+            WPF_MES.Shared.ThemedMessageBox.Show("回复失败：" + ex.Message, "错误",
                 MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }

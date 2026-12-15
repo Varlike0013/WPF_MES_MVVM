@@ -73,7 +73,7 @@ public partial class WorkOrderDetailViewModel : ObservableObject
         catch (Exception ex)
         {
             Logger.Error($"[WO-DETAIL] Load customers failed: {ex.Message}");
-            MessageBox.Show("加载客户失败：" + ex.Message, "错误",
+            WPF_MES.Shared.ThemedMessageBox.Show("加载客户失败：" + ex.Message, "错误",
                 MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }
@@ -86,7 +86,7 @@ public partial class WorkOrderDetailViewModel : ObservableObject
         string wo = InputWorkOrder.Trim();
         if (wo.Length == 0)
         {
-            MessageBox.Show("请输入工单号。", "提示",
+            WPF_MES.Shared.ThemedMessageBox.Show("请输入工单号。", "提示",
                 MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
@@ -98,7 +98,7 @@ public partial class WorkOrderDetailViewModel : ObservableObject
             if (list == null || list.Count == 0)
             {
                 Logger.Info($"[WO-DETAIL] Not found: {wo}");
-                MessageBox.Show($"未找到工单 {wo}。", "提示",
+                WPF_MES.Shared.ThemedMessageBox.Show($"未找到工单 {wo}。", "提示",
                     MessageBoxButton.OK, MessageBoxImage.Warning);
                 ClearAll();
                 return;
@@ -123,7 +123,7 @@ public partial class WorkOrderDetailViewModel : ObservableObject
         catch (Exception ex)
         {
             Logger.Error($"[WO-DETAIL] Failed: {ex.Message}");
-            MessageBox.Show("查询失败：" + ex.Message, "错误",
+            WPF_MES.Shared.ThemedMessageBox.Show("查询失败：" + ex.Message, "错误",
                 MessageBoxButton.OK, MessageBoxImage.Error);
             ClearAll();
         }
@@ -142,7 +142,7 @@ public partial class WorkOrderDetailViewModel : ObservableObject
         // 无数据时提示
         if (SnRecords == null || SnRecords.Count == 0)
         {
-            MessageBox.Show("没有数据可导出。", "提示",
+            WPF_MES.Shared.ThemedMessageBox.Show("没有数据可导出。", "提示",
                 MessageBoxButton.OK, MessageBoxImage.Information);
             return;
         }
@@ -187,7 +187,7 @@ public partial class WorkOrderDetailViewModel : ObservableObject
 
             Logger.Info($"[WO-DETAIL] Exported {SnRecords.Count} rows to {dialog.FileName}");
 
-            var result = MessageBox.Show(
+            var result = WPF_MES.Shared.ThemedMessageBox.Show(
                 $"导出成功！\n\n文件：{dialog.FileName}\n\n是否打开文件？",
                 "提示", MessageBoxButton.YesNo, MessageBoxImage.Information);
 
@@ -204,7 +204,7 @@ public partial class WorkOrderDetailViewModel : ObservableObject
         catch (Exception ex)
         {
             Logger.Error($"[WO-DETAIL] Export failed: {ex.Message}");
-            MessageBox.Show("导出失败：" + ex.Message, "错误",
+            WPF_MES.Shared.ThemedMessageBox.Show("导出失败：" + ex.Message, "错误",
                 MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }
@@ -224,7 +224,7 @@ public partial class WorkOrderDetailViewModel : ObservableObject
         if (value.CustomerId == _originalCustomerId) return;
 
         // 5. 确认
-        var result = MessageBox.Show(
+        var result = WPF_MES.Shared.ThemedMessageBox.Show(
             $"确定要将工单 {_currentWorkOrder} 的客户修改为：\n\n" +
             $"{value.Display}\n\n" +
             $"此操作会修改 工单 和 工单Sn（流程和状态） 的客户。",
@@ -248,7 +248,7 @@ public partial class WorkOrderDetailViewModel : ObservableObject
             Logger.Info($"[WO-DETAIL] Customer updated: {_currentWorkOrder} -> " +
                         $"{value.CustomerCode}, affected={affected}");
 
-            MessageBox.Show($"修改成功。\n\n共影响 {affected} 条记录。", "提示",
+            WPF_MES.Shared.ThemedMessageBox.Show($"修改成功。\n\n共影响 {affected} 条记录。", "提示",
                 MessageBoxButton.OK, MessageBoxImage.Information);
 
             _originalCustomerId = value.CustomerId;
@@ -257,7 +257,7 @@ public partial class WorkOrderDetailViewModel : ObservableObject
         catch (Exception ex)
         {
             Logger.Error($"[WO-DETAIL] Update customer failed: {ex.Message}");
-            MessageBox.Show("修改失败：" + ex.Message, "错误",
+            WPF_MES.Shared.ThemedMessageBox.Show("修改失败：" + ex.Message, "错误",
                 MessageBoxButton.OK, MessageBoxImage.Error);
 
             // 失败 → 延迟恢复原选中
@@ -308,7 +308,7 @@ public partial class WorkOrderDetailViewModel : ObservableObject
             catch (Exception ex)
             {
                 Logger.Error($"[WO-DETAIL] Reload failed: {ex.Message}");
-                MessageBox.Show("加载失败：" + ex.Message, "错误",
+                WPF_MES.Shared.ThemedMessageBox.Show("加载失败：" + ex.Message, "错误",
                     MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }

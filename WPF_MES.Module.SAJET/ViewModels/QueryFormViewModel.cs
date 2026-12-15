@@ -90,7 +90,7 @@ public partial class QueryFormViewModel : ObservableObject
         catch (Exception ex)
         {
             Logger.Error($"[SQLQUERY] LoadQueries failed: {ex.Message}");
-            MessageBox.Show("加载查询配置失败：" + ex.Message, "错误",
+            WPF_MES.Shared.ThemedMessageBox.Show("加载查询配置失败：" + ex.Message, "错误",
                 MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }
@@ -134,7 +134,7 @@ public partial class QueryFormViewModel : ObservableObject
             var existing = SqlQueryService.LoadAll();
             if (existing.Any(q => q.Name == addDialog.QueryName))
             {
-                MessageBox.Show($"名称 [{addDialog.QueryName}] 已存在，请更换。", "提示",
+                WPF_MES.Shared.ThemedMessageBox.Show($"名称 [{addDialog.QueryName}] 已存在，请更换。", "提示",
                     MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
@@ -150,12 +150,12 @@ public partial class QueryFormViewModel : ObservableObject
 
             LoadQueries();
 
-            MessageBox.Show("SQL 语句已保存。", "成功",
+            WPF_MES.Shared.ThemedMessageBox.Show("SQL 语句已保存。", "成功",
                 MessageBoxButton.OK, MessageBoxImage.Information);
         }
         catch (Exception ex)
         {
-            MessageBox.Show("保存失败：" + ex.Message, "错误",
+            WPF_MES.Shared.ThemedMessageBox.Show("保存失败：" + ex.Message, "错误",
                 MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }
@@ -167,7 +167,7 @@ public partial class QueryFormViewModel : ObservableObject
     {
         if (SelectedQuery == null)
         {
-            MessageBox.Show("请先选择一条 SQL 语句。", "提示",
+            WPF_MES.Shared.ThemedMessageBox.Show("请先选择一条 SQL 语句。", "提示",
                 MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
@@ -177,13 +177,13 @@ public partial class QueryFormViewModel : ObservableObject
 
         if (sql.Length == 0)
         {
-            MessageBox.Show("SQL 语句不能为空。", "错误",
+            WPF_MES.Shared.ThemedMessageBox.Show("SQL 语句不能为空。", "错误",
                 MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
         if (desc.Length == 0)
         {
-            MessageBox.Show("描述不能为空。", "错误",
+            WPF_MES.Shared.ThemedMessageBox.Show("描述不能为空。", "错误",
                 MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
@@ -196,12 +196,12 @@ public partial class QueryFormViewModel : ObservableObject
             SelectedQuery.Sql = sql;
             SelectedQuery.Description = desc;
 
-            MessageBox.Show("SQL 语句已更新。", "成功",
+            WPF_MES.Shared.ThemedMessageBox.Show("SQL 语句已更新。", "成功",
                 MessageBoxButton.OK, MessageBoxImage.Information);
         }
         catch (Exception ex)
         {
-            MessageBox.Show("更新失败：" + ex.Message, "错误",
+            WPF_MES.Shared.ThemedMessageBox.Show("更新失败：" + ex.Message, "错误",
                 MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }
@@ -213,12 +213,12 @@ public partial class QueryFormViewModel : ObservableObject
     {
         if (SelectedQuery == null)
         {
-            MessageBox.Show("请先选择一条 SQL 语句。", "提示",
+            WPF_MES.Shared.ThemedMessageBox.Show("请先选择一条 SQL 语句。", "提示",
                 MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
 
-        var confirm = MessageBox.Show(
+        var confirm = WPF_MES.Shared.ThemedMessageBox.Show(
             $"确定要删除 SQL 语句 \"{SelectedQuery.Name}\" 吗？",
             "确认删除", MessageBoxButton.YesNo, MessageBoxImage.Question);
 
@@ -234,12 +234,12 @@ public partial class QueryFormViewModel : ObservableObject
             // 清空选中
             SelectedQuery = null;
 
-            MessageBox.Show($"已删除 SQL 语句 \"{name}\"", "成功",
+            WPF_MES.Shared.ThemedMessageBox.Show($"已删除 SQL 语句 \"{name}\"", "成功",
                 MessageBoxButton.OK, MessageBoxImage.Information);
         }
         catch (Exception ex)
         {
-            MessageBox.Show("删除失败：" + ex.Message, "错误",
+            WPF_MES.Shared.ThemedMessageBox.Show("删除失败：" + ex.Message, "错误",
                 MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }
@@ -252,7 +252,7 @@ public partial class QueryFormViewModel : ObservableObject
         string sql = EditSql.Trim();
         if (sql.Length == 0)
         {
-            MessageBox.Show("SQL 语句为空，请先加载或输入。", "警告",
+            WPF_MES.Shared.ThemedMessageBox.Show("SQL 语句为空，请先加载或输入。", "警告",
                 MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
@@ -273,7 +273,7 @@ public partial class QueryFormViewModel : ObservableObject
         if (ParamItems.Count == 0)
         {
             HasParams = false;
-            MessageBox.Show("此 SQL 无需参数，可直接执行。", "提示",
+            WPF_MES.Shared.ThemedMessageBox.Show("此 SQL 无需参数，可直接执行。", "提示",
                 MessageBoxButton.OK, MessageBoxImage.Information);
             return;
         }
@@ -289,7 +289,7 @@ public partial class QueryFormViewModel : ObservableObject
     {
         if (SelectedQuery == null)
         {
-            MessageBox.Show("请先选择一条 SQL 语句。", "提示",
+            WPF_MES.Shared.ThemedMessageBox.Show("请先选择一条 SQL 语句。", "提示",
                 MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
@@ -299,7 +299,7 @@ public partial class QueryFormViewModel : ObservableObject
 
         if (sql.Length == 0)
         {
-            MessageBox.Show("SQL 语句为空。", "错误",
+            WPF_MES.Shared.ThemedMessageBox.Show("SQL 语句为空。", "错误",
                 MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
@@ -323,10 +323,10 @@ public partial class QueryFormViewModel : ObservableObject
                 StatusMessage = $"查询完成，共 {dt.Rows.Count} 行";
 
                 if (dt.Rows.Count == 0)
-                    MessageBox.Show("查询结果为空。", "提示",
+                    WPF_MES.Shared.ThemedMessageBox.Show("查询结果为空。", "提示",
                         MessageBoxButton.OK, MessageBoxImage.Information);
                 else
-                    MessageBox.Show($"查询完成，共 {dt.Rows.Count} 行。", "成功",
+                    WPF_MES.Shared.ThemedMessageBox.Show($"查询完成，共 {dt.Rows.Count} 行。", "成功",
                         MessageBoxButton.OK, MessageBoxImage.Information);
             }
             else
@@ -334,14 +334,14 @@ public partial class QueryFormViewModel : ObservableObject
                 // 修改/删除/增加：执行并显示影响行数
                 int affected = OracleHelper.ExecuteNonQuery(sql, ps);
                 StatusMessage = $"操作完成，影响 {affected} 行";
-                MessageBox.Show($"操作成功，影响 {affected} 行。", "成功",
+                WPF_MES.Shared.ThemedMessageBox.Show($"操作成功，影响 {affected} 行。", "成功",
                     MessageBoxButton.OK, MessageBoxImage.Information);
             }
         }
         catch (Exception ex)
         {
             Logger.Error($"[SQLQUERY] Execute failed: {ex.Message}");
-            MessageBox.Show("执行失败：" + ex.Message, "错误",
+            WPF_MES.Shared.ThemedMessageBox.Show("执行失败：" + ex.Message, "错误",
                 MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }
@@ -354,7 +354,7 @@ public partial class QueryFormViewModel : ObservableObject
         if (ResultData == null || ResultData.Table == null ||
             ResultData.Table.Rows.Count == 0)
         {
-            MessageBox.Show("没有数据可导出。", "提示",
+            WPF_MES.Shared.ThemedMessageBox.Show("没有数据可导出。", "提示",
                 MessageBoxButton.OK, MessageBoxImage.Information);
             return;
         }
@@ -385,7 +385,7 @@ public partial class QueryFormViewModel : ObservableObject
 
             Logger.Info($"[SQLQUERY] Export OK: {dialog.FileName}");
 
-            var result = MessageBox.Show(
+            var result = WPF_MES.Shared.ThemedMessageBox.Show(
                 $"导出成功！\n\n文件：{dialog.FileName}\n\n是否打开文件？",
                 "提示", MessageBoxButton.YesNo, MessageBoxImage.Information);
 
@@ -400,7 +400,7 @@ public partial class QueryFormViewModel : ObservableObject
         }
         catch (Exception ex)
         {
-            MessageBox.Show("导出失败：" + ex.Message, "错误",
+            WPF_MES.Shared.ThemedMessageBox.Show("导出失败：" + ex.Message, "错误",
                 MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }

@@ -197,7 +197,7 @@ public partial class ShellViewModel : ObservableObject
     {
         if (item.ViewFactory == null)
         {
-            MessageBox.Show($"功能 [{item.Title}] 尚未实现。", "提示",
+            WPF_MES.Shared.ThemedMessageBox.Show($"功能 [{item.Title}] 尚未实现。", "提示",
                 MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
@@ -224,7 +224,7 @@ public partial class ShellViewModel : ObservableObject
         catch (Exception ex)
         {
             Logger.Error($"[SHELL] Open page failed: {item.Title}, {ex.Message}");
-            MessageBox.Show($"打开页面 [{item.Title}] 失败：{ex.Message}", "错误",
+            WPF_MES.Shared.ThemedMessageBox.Show($"打开页面 [{item.Title}] 失败：{ex.Message}", "错误",
                 MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }
@@ -333,7 +333,7 @@ public partial class ShellViewModel : ObservableObject
     {
         if (_currentMenuItem == null)
         {
-            MessageBox.Show("请先打开一个页面。", "提示",
+            WPF_MES.Shared.ThemedMessageBox.Show("请先打开一个页面。", "提示",
                 MessageBoxButton.OK, MessageBoxImage.Information);
             return;
         }

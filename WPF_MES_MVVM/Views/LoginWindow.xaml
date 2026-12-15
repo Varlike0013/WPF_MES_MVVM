@@ -92,8 +92,8 @@
                 VerticalAlignment="Center"
                 Background="{StaticResource CardBackgroundBrush}"
                 BorderBrush="{StaticResource CardBorderBrush}"
-                BorderThickness="1"
-                CornerRadius="8"
+                BorderThickness="{StaticResource CardBorderThickness}"
+                CornerRadius="{StaticResource CardCornerRadius}"
                 Padding="32,32,32,28"
                 Effect="{StaticResource SoftShadow}">
             <StackPanel>

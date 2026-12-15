@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("WPF_MES.Contracts")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2629006b668499739432a85d0c5a0d2b7f1f6916")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+3bf52abb821e4cccd3dd55c524dddb8ab0a5b39f")]
 [assembly: System.Reflection.AssemblyProductAttribute("WPF_MES.Contracts")]
 [assembly: System.Reflection.AssemblyTitleAttribute("WPF_MES.Contracts")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

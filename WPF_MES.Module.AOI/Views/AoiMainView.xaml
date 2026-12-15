@@ -1,4 +1,4 @@
-<UserControl x:Class="WPF_MES.Module.AOI.Views.AoiMainView"
+﻿<UserControl x:Class="WPF_MES.Module.AOI.Views.AoiMainView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              FontFamily="Microsoft YaHei" FontSize="13">
@@ -50,7 +50,7 @@
                     <Border Grid.Row="0"
                             Background="{StaticResource CardBackgroundBrush}"
                             BorderBrush="{StaticResource CardBorderBrush}"
-                            BorderThickness="1" CornerRadius="4"
+                            BorderThickness="{StaticResource CardBorderThickness}" CornerRadius="{StaticResource CardCornerRadius}"
                             Padding="12,10" Margin="0,0,0,10">
                         <Grid>
                             <StackPanel Orientation="Horizontal">
@@ -75,7 +75,7 @@
                     <Border Grid.Row="1"
                             Background="{StaticResource CardBackgroundBrush}"
                             BorderBrush="{StaticResource CardBorderBrush}"
-                            BorderThickness="1" CornerRadius="4">
+                            BorderThickness="{StaticResource CardBorderThickness}" CornerRadius="{StaticResource CardCornerRadius}">
                         <DataGrid ItemsSource="{Binding Results}"
                                   Style="{StaticResource DataGridStyle}"
                                   BorderThickness="0"
@@ -113,7 +113,7 @@
             <TabItem Header="设置">
                 <Border Background="{StaticResource CardBackgroundBrush}"
                         BorderBrush="{StaticResource CardBorderBrush}"
-                        BorderThickness="1" CornerRadius="4"
+                        BorderThickness="{StaticResource CardBorderThickness}" CornerRadius="{StaticResource CardCornerRadius}"
                         Padding="30" Margin="10">
                     <Grid>
                         <Grid.ColumnDefinitions>

@@ -101,7 +101,7 @@ public partial class WorkOrderMaintainViewModel : ObservableObject
         string input = FilterText.Trim();
         if (input.Length == 0)
         {
-            MessageBox.Show("请输入查询内容。", "提示",
+            WPF_MES.Shared.ThemedMessageBox.Show("请输入查询内容。", "提示",
                 MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
@@ -122,7 +122,7 @@ public partial class WorkOrderMaintainViewModel : ObservableObject
         catch (Exception ex)
         {
             Logger.Error($"[WO] Query failed: {ex.Message}");
-            MessageBox.Show("查询失败：" + ex.Message, "错误",
+            WPF_MES.Shared.ThemedMessageBox.Show("查询失败：" + ex.Message, "错误",
                 MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }
@@ -133,14 +133,14 @@ public partial class WorkOrderMaintainViewModel : ObservableObject
         // 校验
         if (string.IsNullOrEmpty(WorkOrderNo))
         {
-            MessageBox.Show("请先在右侧选择一个工单。", "提示",
+            WPF_MES.Shared.ThemedMessageBox.Show("请先在右侧选择一个工单。", "提示",
                 MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
 
         if (SelectedStatusCode < 0)
         {
-            MessageBox.Show("请选择状态。", "提示",
+            WPF_MES.Shared.ThemedMessageBox.Show("请选择状态。", "提示",
                 MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
@@ -149,7 +149,7 @@ public partial class WorkOrderMaintainViewModel : ObservableObject
             SelectedEndProcess == null ||
             SelectedLine == null)
         {
-            MessageBox.Show("请完整填写更新信息。", "提示",
+            WPF_MES.Shared.ThemedMessageBox.Show("请完整填写更新信息。", "提示",
                 MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
@@ -166,7 +166,7 @@ public partial class WorkOrderMaintainViewModel : ObservableObject
 
             if (affected == 0)
             {
-                MessageBox.Show($"未找到工单 {WorkOrderNo}，更新失败。", "提示",
+                WPF_MES.Shared.ThemedMessageBox.Show($"未找到工单 {WorkOrderNo}，更新失败。", "提示",
                     MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
@@ -176,7 +176,7 @@ public partial class WorkOrderMaintainViewModel : ObservableObject
                         $"route={SelectedStartProcess.Name} -> {SelectedEndProcess.Name}, " +
                         $"line={SelectedLine.Name}");
 
-            MessageBox.Show("更新成功。", "提示",
+            WPF_MES.Shared.ThemedMessageBox.Show("更新成功。", "提示",
                 MessageBoxButton.OK, MessageBoxImage.Information);
 
             // 刷新当前查询（静默，不需要提示）
@@ -185,7 +185,7 @@ public partial class WorkOrderMaintainViewModel : ObservableObject
         catch (Exception ex)
         {
             Logger.Error($"[WO] Update failed: {ex.Message}");
-            MessageBox.Show("更新失败：" + ex.Message, "错误",
+            WPF_MES.Shared.ThemedMessageBox.Show("更新失败：" + ex.Message, "错误",
                 MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }
@@ -233,7 +233,7 @@ public partial class WorkOrderMaintainViewModel : ObservableObject
         catch (Exception ex)
         {
             Logger.Error($"[WO] Load PDLines failed: {ex.Message}");
-            MessageBox.Show("加载产线失败：" + ex.Message, "错误",
+            WPF_MES.Shared.ThemedMessageBox.Show("加载产线失败：" + ex.Message, "错误",
                 MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }
@@ -261,7 +261,7 @@ public partial class WorkOrderMaintainViewModel : ObservableObject
         catch (Exception ex)
         {
             Logger.Error($"[WO] Load processes failed: {ex.Message}");
-            MessageBox.Show("加载工序失败：" + ex.Message, "错误",
+            WPF_MES.Shared.ThemedMessageBox.Show("加载工序失败：" + ex.Message, "错误",
                 MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }

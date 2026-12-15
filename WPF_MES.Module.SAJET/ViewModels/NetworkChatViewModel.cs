@@ -89,7 +89,7 @@ public partial class NetworkChatViewModel : ObservableObject
             {
                 if (string.IsNullOrWhiteSpace(IpAddress))
                 {
-                    MessageBox.Show("请输入目标 IP。", "提示",
+                    WPF_MES.Shared.ThemedMessageBox.Show("请输入目标 IP。", "提示",
                         MessageBoxButton.OK, MessageBoxImage.Warning);
                     return;
                 }
@@ -101,7 +101,7 @@ public partial class NetworkChatViewModel : ObservableObject
         catch (Exception ex)
         {
             Logger.Error($"[NET] Connect failed: {ex.Message}");
-            MessageBox.Show("连接失败：" + ex.Message, "错误",
+            WPF_MES.Shared.ThemedMessageBox.Show("连接失败：" + ex.Message, "错误",
                 MessageBoxButton.OK, MessageBoxImage.Error);
             IsConnected = false;
         }
@@ -124,7 +124,7 @@ public partial class NetworkChatViewModel : ObservableObject
 
         if (!IsConnected)
         {
-            MessageBox.Show("请先连接。", "提示",
+            WPF_MES.Shared.ThemedMessageBox.Show("请先连接。", "提示",
                 MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
@@ -145,7 +145,7 @@ public partial class NetworkChatViewModel : ObservableObject
         }
         catch (Exception ex)
         {
-            MessageBox.Show("发送失败：" + ex.Message, "错误",
+            WPF_MES.Shared.ThemedMessageBox.Show("发送失败：" + ex.Message, "错误",
                 MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }
@@ -157,7 +157,7 @@ public partial class NetworkChatViewModel : ObservableObject
     {
         if (!IsConnected)
         {
-            MessageBox.Show("请先连接。", "提示",
+            WPF_MES.Shared.ThemedMessageBox.Show("请先连接。", "提示",
                 MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
@@ -193,7 +193,7 @@ public partial class NetworkChatViewModel : ObservableObject
         catch (Exception ex)
         {
             Logger.Error($"[NET] Send file failed: {ex.Message}");
-            MessageBox.Show("发送文件失败：" + ex.Message, "错误",
+            WPF_MES.Shared.ThemedMessageBox.Show("发送文件失败：" + ex.Message, "错误",
                 MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }
@@ -232,7 +232,7 @@ public partial class NetworkChatViewModel : ObservableObject
         }
         catch (Exception ex)
         {
-            MessageBox.Show("打开文件夹失败：" + ex.Message, "错误",
+            WPF_MES.Shared.ThemedMessageBox.Show("打开文件夹失败：" + ex.Message, "错误",
                 MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }

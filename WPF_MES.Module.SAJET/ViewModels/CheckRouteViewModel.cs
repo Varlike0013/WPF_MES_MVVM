@@ -77,7 +77,7 @@ public partial class CheckRouteViewModel : ObservableObject
         catch (Exception ex)
         {
             Logger.Error($"[ROUTE] Load process list failed: {ex.Message}");
-            MessageBox.Show("加载工序列表失败：" + ex.Message, "错误",
+            WPF_MES.Shared.ThemedMessageBox.Show("加载工序列表失败：" + ex.Message, "错误",
                 MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }
@@ -92,7 +92,7 @@ public partial class CheckRouteViewModel : ObservableObject
         catch (Exception ex)
         {
             Logger.Error($"[ROUTE] Load routes failed: {ex.Message}");
-            MessageBox.Show("加载流程列表失败：" + ex.Message, "错误",
+            WPF_MES.Shared.ThemedMessageBox.Show("加载流程列表失败：" + ex.Message, "错误",
                 MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }
@@ -110,7 +110,7 @@ public partial class CheckRouteViewModel : ObservableObject
         catch (Exception ex)
         {
             Logger.Error($"[ROUTE] Load steps failed: {ex.Message}");
-            MessageBox.Show("加载流程步骤失败：" + ex.Message, "错误",
+            WPF_MES.Shared.ThemedMessageBox.Show("加载流程步骤失败：" + ex.Message, "错误",
                 MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }
@@ -170,14 +170,14 @@ public partial class CheckRouteViewModel : ObservableObject
 
         if (mustHave.Count == 0 && mustNot.Count == 0)
         {
-            MessageBox.Show("请至少选择一个工序（必过或必不过）。", "提示",
+            WPF_MES.Shared.ThemedMessageBox.Show("请至少选择一个工序（必过或必不过）。", "提示",
                 MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
 
         if (mustHave.Count == 0)
         {
-            MessageBox.Show("请至少选择一个必过工序。", "提示",
+            WPF_MES.Shared.ThemedMessageBox.Show("请至少选择一个必过工序。", "提示",
                 MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
@@ -198,7 +198,7 @@ public partial class CheckRouteViewModel : ObservableObject
             if (matched.Count == 0)
             {
                 StatusMessage = "未找到符合条件的流程";
-                MessageBox.Show("未找到符合条件的流程。", "提示",
+                WPF_MES.Shared.ThemedMessageBox.Show("未找到符合条件的流程。", "提示",
                     MessageBoxButton.OK, MessageBoxImage.Information);
             }
             else
@@ -212,7 +212,7 @@ public partial class CheckRouteViewModel : ObservableObject
         catch (Exception ex)
         {
             Logger.Error($"[ROUTE] Search failed: {ex.Message}");
-            MessageBox.Show("查询失败：" + ex.Message, "错误",
+            WPF_MES.Shared.ThemedMessageBox.Show("查询失败：" + ex.Message, "错误",
                 MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }
@@ -224,7 +224,7 @@ public partial class CheckRouteViewModel : ObservableObject
     {
         if (string.IsNullOrEmpty(SelectedRoute))
         {
-            MessageBox.Show("请先在左侧选择一个流程。", "提示",
+            WPF_MES.Shared.ThemedMessageBox.Show("请先在左侧选择一个流程。", "提示",
                 MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
@@ -243,20 +243,20 @@ public partial class CheckRouteViewModel : ObservableObject
         string newRoute = dialog.GetValue("value").Trim();
         if (newRoute.Length == 0)
         {
-            MessageBox.Show("新流程名称不能为空。", "提示",
+            WPF_MES.Shared.ThemedMessageBox.Show("新流程名称不能为空。", "提示",
                 MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
 
         if (newRoute == SelectedRoute)
         {
-            MessageBox.Show("新流程名称不能与原流程相同。", "提示",
+            WPF_MES.Shared.ThemedMessageBox.Show("新流程名称不能与原流程相同。", "提示",
                 MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
 
         // 询问是否覆盖
-        var overwriteResult = MessageBox.Show(
+        var overwriteResult = WPF_MES.Shared.ThemedMessageBox.Show(
             $"如果新流程 [{newRoute}] 已存在，是否覆盖？\n\n" +
             "是：覆盖已有流程\n" +
             "否：不覆盖（若已存在会失败）",
@@ -272,7 +272,7 @@ public partial class CheckRouteViewModel : ObservableObject
         string empNo = CurrentUser.UserNo;
         if (string.IsNullOrEmpty(empNo))
         {
-            MessageBox.Show("未获取到当前用户信息。", "错误",
+            WPF_MES.Shared.ThemedMessageBox.Show("未获取到当前用户信息。", "错误",
                 MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
@@ -287,7 +287,7 @@ public partial class CheckRouteViewModel : ObservableObject
 
             if (string.IsNullOrEmpty(result))
             {
-                MessageBox.Show("操作未返回结果，请重试。", "未知结果",
+                WPF_MES.Shared.ThemedMessageBox.Show("操作未返回结果，请重试。", "未知结果",
                     MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
@@ -297,7 +297,7 @@ public partial class CheckRouteViewModel : ObservableObject
                 result.Contains("成功") ||
                 result.Contains("Success"))
             {
-                MessageBox.Show(result, "成功",
+                WPF_MES.Shared.ThemedMessageBox.Show(result, "成功",
                     MessageBoxButton.OK, MessageBoxImage.Information);
 
                 // 刷新流程列表
@@ -306,14 +306,14 @@ public partial class CheckRouteViewModel : ObservableObject
             }
             else
             {
-                MessageBox.Show(result, "执行结果",
+                WPF_MES.Shared.ThemedMessageBox.Show(result, "执行结果",
                     MessageBoxButton.OK, MessageBoxImage.Warning);
             }
         }
         catch (Exception ex)
         {
             Logger.Error($"[ROUTE] CopyRoute failed: {ex.Message}");
-            MessageBox.Show("复制流程失败：" + ex.Message, "错误",
+            WPF_MES.Shared.ThemedMessageBox.Show("复制流程失败：" + ex.Message, "错误",
                 MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }

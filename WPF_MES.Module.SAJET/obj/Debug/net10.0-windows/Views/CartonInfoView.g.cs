@@ -75,7 +75,7 @@ namespace WPF_MES.Module.SAJET.Views {
                 return;
             }
             _contentLoaded = true;
-            System.Uri resourceLocater = new System.Uri("/WPF_MES.Module.SAJET;V26.12.14.1953;component/views/cartoninfoview.xaml", System.UriKind.Relative);
+            System.Uri resourceLocater = new System.Uri("/WPF_MES.Module.SAJET;V26.12.15.1543;component/views/cartoninfoview.xaml", System.UriKind.Relative);
             
             #line 1 "..\..\..\..\Views\CartonInfoView.xaml"
             System.Windows.Application.LoadComponent(this, resourceLocater);

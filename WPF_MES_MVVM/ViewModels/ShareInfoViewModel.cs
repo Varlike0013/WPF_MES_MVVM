@@ -57,7 +57,7 @@ public partial class ShareInfoViewModel : ObservableObject
         Logger.Info($"[SHARE] Connect: {ok} - {msg}");
         if (!ok)
         {
-            MessageBox.Show($"连接失败：{msg}", "网络共享",
+            WPF_MES.Shared.ThemedMessageBox.Show($"连接失败：{msg}", "网络共享",
                 MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
@@ -92,7 +92,7 @@ public partial class ShareInfoViewModel : ObservableObject
         catch (Exception ex)
         {
             Logger.Error($"[SHARE] Load failed: {ex.Message}");
-            MessageBox.Show($"加载失败：{ex.Message}", "错误",
+            WPF_MES.Shared.ThemedMessageBox.Show($"加载失败：{ex.Message}", "错误",
                 MessageBoxButton.OK, MessageBoxImage.Error);
         }
         finally { IsBusy = false; }
@@ -110,14 +110,14 @@ public partial class ShareInfoViewModel : ObservableObject
 
             ShareFileService.Save(FullPath, doc);
 
-            MessageBox.Show("已保存到共享路径。", "保存成功",
+            WPF_MES.Shared.ThemedMessageBox.Show("已保存到共享路径。", "保存成功",
                 MessageBoxButton.OK, MessageBoxImage.Information);
             Logger.Info($"[SHARE] Saved to {FullPath}");
         }
         catch (Exception ex)
         {
             Logger.Error($"[SHARE] Save failed: {ex.Message}");
-            MessageBox.Show($"保存失败：{ex.Message}", "错误",
+            WPF_MES.Shared.ThemedMessageBox.Show($"保存失败：{ex.Message}", "错误",
                 MessageBoxButton.OK, MessageBoxImage.Error);
         }
         finally { IsBusy = false; }
@@ -138,7 +138,7 @@ public partial class ShareInfoViewModel : ObservableObject
     {
         if (SelectedNode == null)
         {
-            MessageBox.Show("请先选中一个节点。", "提示",
+            WPF_MES.Shared.ThemedMessageBox.Show("请先选中一个节点。", "提示",
                 MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
@@ -153,7 +153,7 @@ public partial class ShareInfoViewModel : ObservableObject
     {
         if (SelectedNode == null) return;
 
-        var confirm = MessageBox.Show(
+        var confirm = WPF_MES.Shared.ThemedMessageBox.Show(
             $"确定要删除节点 \"{SelectedNode.Title}\" 及其全部子节点吗？",
             "确认删除", MessageBoxButton.YesNo, MessageBoxImage.Question);
         if (confirm != MessageBoxResult.Yes) return;
@@ -184,7 +184,7 @@ public partial class ShareInfoViewModel : ObservableObject
 
         if (SelectedNode == null)
         {
-            MessageBox.Show("请先在左侧信息树中选择一个节点。", "提示",
+            WPF_MES.Shared.ThemedMessageBox.Show("请先在左侧信息树中选择一个节点。", "提示",
                 MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
@@ -203,7 +203,7 @@ public partial class ShareInfoViewModel : ObservableObject
         }
         catch (Exception ex)
         {
-            MessageBox.Show($"读取图片失败：{ex.Message}", "错误",
+            WPF_MES.Shared.ThemedMessageBox.Show($"读取图片失败：{ex.Message}", "错误",
                 MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }

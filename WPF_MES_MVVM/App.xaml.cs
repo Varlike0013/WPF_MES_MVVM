@@ -36,7 +36,7 @@ public partial class App : Application
         if (modules.Count == 0)
         {
             Logger.Error("[MODULE] No modules found.");
-            MessageBox.Show(
+            WPF_MES.Shared.ThemedMessageBox.Show(
                 "没有找到任何可用模块。\n\n" +
                 $"请确认 Modules 目录下存在模块 DLL。\n" +
                 $"目录：{System.IO.Path.Combine(AppContext.BaseDirectory, "Modules")}",

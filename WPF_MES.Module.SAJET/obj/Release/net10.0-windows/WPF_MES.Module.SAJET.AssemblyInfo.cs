@@ -12,11 +12,11 @@ using System.Reflection;
 
 [assembly: System.Reflection.AssemblyCompanyAttribute("WPF_MES.Module.SAJET")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
-[assembly: System.Reflection.AssemblyFileVersionAttribute("26.12.14.1430")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2629006b668499739432a85d0c5a0d2b7f1f6916")]
+[assembly: System.Reflection.AssemblyFileVersionAttribute("26.12.15.0938")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+3bf52abb821e4cccd3dd55c524dddb8ab0a5b39f")]
 [assembly: System.Reflection.AssemblyProductAttribute("WPF_MES.Module.SAJET")]
 [assembly: System.Reflection.AssemblyTitleAttribute("WPF_MES.Module.SAJET")]
-[assembly: System.Reflection.AssemblyVersionAttribute("26.12.14.1430")]
+[assembly: System.Reflection.AssemblyVersionAttribute("26.12.15.0938")]
 [assembly: System.Runtime.Versioning.TargetPlatformAttribute("Windows7.0")]
 [assembly: System.Runtime.Versioning.SupportedOSPlatformAttribute("Windows7.0")]
 

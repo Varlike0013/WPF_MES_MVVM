@@ -33,3 +33,5 @@ E:\Git\WPF_MES\WPF_MES.Shared\obj\Debug\net10.0-windows\Themes\Sidebar.baml
 E:\Git\WPF_MES\.verify-build\WPF_MES.Shared.deps.json
 E:\Git\WPF_MES\.verify-build\WPF_MES.Shared.dll
 E:\Git\WPF_MES\.verify-build\WPF_MES.Shared.pdb
+E:\Git\WPF_MES\WPF_MES.Shared\obj\Debug\net10.0-windows\Views\ConfirmDialog.baml
+E:\Git\WPF_MES\WPF_MES.Shared\obj\Debug\net10.0-windows\Views\ConfirmDialog.g.cs

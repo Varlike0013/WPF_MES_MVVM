@@ -1,4 +1,4 @@
-<UserControl x:Class="WPF_MES.Module.SAJET.Views.ReworkProblemView"
+﻿<UserControl x:Class="WPF_MES.Module.SAJET.Views.ReworkProblemView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              FontFamily="Microsoft YaHei"
@@ -69,7 +69,7 @@
             <Border Grid.Column="0"
                     Background="{StaticResource CardBackgroundBrush}"
                     BorderBrush="{StaticResource CardBorderBrush}"
-                    BorderThickness="1" CornerRadius="4">
+                    BorderThickness="{StaticResource CardBorderThickness}" CornerRadius="{StaticResource CardCornerRadius}">
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
@@ -101,7 +101,7 @@
             <Border Grid.Column="2"
                     Background="{StaticResource CardBackgroundBrush}"
                     BorderBrush="{StaticResource CardBorderBrush}"
-                    BorderThickness="1" CornerRadius="4">
+                    BorderThickness="{StaticResource CardBorderThickness}" CornerRadius="{StaticResource CardCornerRadius}">
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
@@ -117,7 +117,7 @@
                             <!-- 序号 -->
                             <StackPanel Margin="0,0,0,16">
                                 <TextBlock Text="序号 (SERIAL_NUMBER)" Style="{StaticResource DetailLabel}" Margin="0,0,0,6"/>
-                                <Border Background="#FAFAFA" BorderBrush="{StaticResource CardBorderBrush}" BorderThickness="1" CornerRadius="4" Padding="10,8">
+                                <Border Background="#FAFAFA" BorderBrush="{StaticResource CardBorderBrush}" BorderThickness="{StaticResource CardBorderThickness}" CornerRadius="{StaticResource CardCornerRadius}" Padding="10,8">
                                     <TextBlock Text="{Binding DetailSerialNumber}" Style="{StaticResource DetailValue}" FontSize="16"/>
                                 </Border>
                             </StackPanel>
@@ -161,7 +161,7 @@
             <Border Grid.Column="4"
                     Background="{StaticResource CardBackgroundBrush}"
                     BorderBrush="{StaticResource CardBorderBrush}"
-                    BorderThickness="1" CornerRadius="4">
+                    BorderThickness="{StaticResource CardBorderThickness}" CornerRadius="{StaticResource CardCornerRadius}">
                 <Grid>
                     <!-- 修改行定义：让建议区和条件区按比例分配空间 -->
                     <Grid.RowDefinitions>

@@ -60,7 +60,7 @@ public sealed class ThemePalette : INotifyPropertyChanged
     public Color SuccessTextColor => UseDark ? C("#6EE7B7") : C("#047857");
     public Color PageBackgroundColor => UseDark ? C("#0B1120") : C("#F8FAFC");
     public Color CardBackgroundColor => UseDark ? C("#111827") : C("#FFFFFF");
-    public Color CardBorderColor => UseDark ? C("#334155") : C("#DBEAFE");
+    public Color CardBorderColor => UseDark ? C("#475569") : C("#AFC9E4");
     public Color GridLineColor => UseDark ? C("#1E293B") : C("#E5EFFB");
     public Color SecondaryBgColor => UseDark ? C("#1E293B") : C("#F0F8FF");
     public Color PreviewSurfaceColor => UseDark ? C("#1E293B") : C("#D7E6F5");

@@ -46,7 +46,7 @@ public partial class ServerIpViewModel : ObservableObject
         catch (Exception ex)
         {
             Logger.Error($"[SERVER-IP] Load tree failed: {ex.Message}");
-            MessageBox.Show("加载服务器树失败：" + ex.Message, "错误",
+            WPF_MES.Shared.ThemedMessageBox.Show("加载服务器树失败：" + ex.Message, "错误",
                 MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }
@@ -100,7 +100,7 @@ public partial class ServerIpViewModel : ObservableObject
         catch (Exception ex)
         {
             Logger.Error($"[SERVER-IP] Load gateway failed: {ex.Message}");
-            MessageBox.Show("加载网关数据失败：" + ex.Message, "错误",
+            WPF_MES.Shared.ThemedMessageBox.Show("加载网关数据失败：" + ex.Message, "错误",
                 MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }
@@ -189,7 +189,7 @@ public partial class ServerIpViewModel : ObservableObject
         catch (Exception ex)
         {
             Logger.Error($"[SERVER-IP] Load terminal links failed: {ex.Message}");
-            MessageBox.Show("加载终端信息失败：" + ex.Message, "错误",
+            WPF_MES.Shared.ThemedMessageBox.Show("加载终端信息失败：" + ex.Message, "错误",
                 MessageBoxButton.OK, MessageBoxImage.Error);
             TerminalItems.Clear();
         }
@@ -211,7 +211,7 @@ public partial class ServerIpViewModel : ObservableObject
     {
         if (IsExporting)
         {
-            MessageBox.Show("正在导出，请等待完成。", "提示",
+            WPF_MES.Shared.ThemedMessageBox.Show("正在导出，请等待完成。", "提示",
                 MessageBoxButton.OK, MessageBoxImage.Information);
             return;
         }
@@ -253,7 +253,7 @@ public partial class ServerIpViewModel : ObservableObject
 
             StatusMessage = "导出完成";
 
-            var result = MessageBox.Show(
+            var result = WPF_MES.Shared.ThemedMessageBox.Show(
                 $"导出成功！\n\n文件：{filePath}\n\n是否打开文件？",
                 "提示", MessageBoxButton.YesNo, MessageBoxImage.Information);
 
@@ -269,7 +269,7 @@ public partial class ServerIpViewModel : ObservableObject
         catch (Exception ex)
         {
             Logger.Error($"[SERVER-IP] Export failed: {ex.Message}");
-            MessageBox.Show("导出失败：" + ex.Message, "错误",
+            WPF_MES.Shared.ThemedMessageBox.Show("导出失败：" + ex.Message, "错误",
                 MessageBoxButton.OK, MessageBoxImage.Error);
             StatusMessage = "导出失败";
         }

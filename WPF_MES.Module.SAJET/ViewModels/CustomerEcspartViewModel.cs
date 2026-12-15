@@ -69,7 +69,7 @@ public partial class CustomerEcspartViewModel : ObservableObject
         catch (Exception ex)
         {
             Logger.Error($"[ECS] Load cus codes failed: {ex.Message}");
-            MessageBox.Show("加载客户代码失败：" + ex.Message, "错误",
+            WPF_MES.Shared.ThemedMessageBox.Show("加载客户代码失败：" + ex.Message, "错误",
                 MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }
@@ -98,7 +98,7 @@ public partial class CustomerEcspartViewModel : ObservableObject
         catch (Exception ex)
         {
             Logger.Error($"[ECS] Search failed: {ex.Message}");
-            MessageBox.Show("查询失败：" + ex.Message, "错误",
+            WPF_MES.Shared.ThemedMessageBox.Show("查询失败：" + ex.Message, "错误",
                 MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }
@@ -114,26 +114,26 @@ public partial class CustomerEcspartViewModel : ObservableObject
 
         if (ecs.Length == 0)
         {
-            MessageBox.Show("ECS料号不能为空。", "输入错误",
+            WPF_MES.Shared.ThemedMessageBox.Show("ECS料号不能为空。", "输入错误",
                 MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
 
         if (cus.Length == 0)
         {
-            MessageBox.Show("客户料号不能为空。", "输入错误",
+            WPF_MES.Shared.ThemedMessageBox.Show("客户料号不能为空。", "输入错误",
                 MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
 
         if (code.Length == 0)
         {
-            MessageBox.Show("客户代码不能为空。", "输入错误",
+            WPF_MES.Shared.ThemedMessageBox.Show("客户代码不能为空。", "输入错误",
                 MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
 
-        var confirm = MessageBox.Show(
+        var confirm = WPF_MES.Shared.ThemedMessageBox.Show(
             $"确定要添加以下记录吗？\n\n" +
             $"ECS料号：{ecs}\n" +
             $"客户料号：{cus}\n" +
@@ -151,7 +151,7 @@ public partial class CustomerEcspartViewModel : ObservableObject
 
             Logger.Info($"[ECS] Add: ecs={ecs}, cus={cus}, code={code}, affected={affected}");
 
-            MessageBox.Show("记录已添加。", "成功",
+            WPF_MES.Shared.ThemedMessageBox.Show("记录已添加。", "成功",
                 MessageBoxButton.OK, MessageBoxImage.Information);
 
             // 刷新
@@ -160,7 +160,7 @@ public partial class CustomerEcspartViewModel : ObservableObject
         catch (Exception ex)
         {
             Logger.Error($"[ECS] Add failed: {ex.Message}");
-            MessageBox.Show("添加失败：" + ex.Message, "错误",
+            WPF_MES.Shared.ThemedMessageBox.Show("添加失败：" + ex.Message, "错误",
                 MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }
@@ -176,7 +176,7 @@ public partial class CustomerEcspartViewModel : ObservableObject
 
         if (ecs.Length == 0 || cus.Length == 0 || code.Length == 0)
         {
-            MessageBox.Show(
+            WPF_MES.Shared.ThemedMessageBox.Show(
                 "删除操作需要同时提供 ECS料号、客户料号、客户代码，\n" +
                 "以避免误删其他记录。",
                 "输入不完整",
@@ -185,7 +185,7 @@ public partial class CustomerEcspartViewModel : ObservableObject
             return;
         }
 
-        var confirm = MessageBox.Show(
+        var confirm = WPF_MES.Shared.ThemedMessageBox.Show(
             $"确定要删除以下记录吗？\n\n" +
             $"ECS料号：{ecs}\n" +
             $"客户料号：{cus}\n" +
@@ -205,12 +205,12 @@ public partial class CustomerEcspartViewModel : ObservableObject
 
             if (affected == 0)
             {
-                MessageBox.Show("未找到匹配的记录，删除失败。", "提示",
+                WPF_MES.Shared.ThemedMessageBox.Show("未找到匹配的记录，删除失败。", "提示",
                     MessageBoxButton.OK, MessageBoxImage.Information);
                 return;
             }
 
-            MessageBox.Show($"已删除 {affected} 条记录。", "成功",
+            WPF_MES.Shared.ThemedMessageBox.Show($"已删除 {affected} 条记录。", "成功",
                 MessageBoxButton.OK, MessageBoxImage.Information);
 
             // 刷新
@@ -219,7 +219,7 @@ public partial class CustomerEcspartViewModel : ObservableObject
         catch (Exception ex)
         {
             Logger.Error($"[ECS] Delete failed: {ex.Message}");
-            MessageBox.Show("删除失败：" + ex.Message, "错误",
+            WPF_MES.Shared.ThemedMessageBox.Show("删除失败：" + ex.Message, "错误",
                 MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }

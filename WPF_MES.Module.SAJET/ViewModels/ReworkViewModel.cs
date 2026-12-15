@@ -98,7 +98,7 @@ public partial class ReworkViewModel : ObservableObject
         catch (Exception ex)
         {
             Logger.Error($"[REWORK] Generate rework no failed: {ex.Message}");
-            MessageBox.Show("生成重工号失败：" + ex.Message, "错误",
+            WPF_MES.Shared.ThemedMessageBox.Show("生成重工号失败：" + ex.Message, "错误",
                 MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }
@@ -110,7 +110,7 @@ public partial class ReworkViewModel : ObservableObject
     {
         if (SelectedInputType == null)
         {
-            MessageBox.Show("请选择输入类型。", "提示",
+            WPF_MES.Shared.ThemedMessageBox.Show("请选择输入类型。", "提示",
                 MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
@@ -118,7 +118,7 @@ public partial class ReworkViewModel : ObservableObject
         string raw = InputText.Trim();
         if (raw.Length == 0)
         {
-            MessageBox.Show("不能为空。", "输入错误",
+            WPF_MES.Shared.ThemedMessageBox.Show("不能为空。", "输入错误",
                 MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
@@ -158,7 +158,7 @@ public partial class ReworkViewModel : ObservableObject
             catch (Exception ex)
             {
                 Logger.Error($"[REWORK] Check exists failed: {ex.Message}");
-                MessageBox.Show("校验失败：" + ex.Message, "错误",
+                WPF_MES.Shared.ThemedMessageBox.Show("校验失败：" + ex.Message, "错误",
                     MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
@@ -186,14 +186,14 @@ public partial class ReworkViewModel : ObservableObject
         // 4. 提示
         if (invalid.Count > 0)
         {
-            MessageBox.Show(
+            WPF_MES.Shared.ThemedMessageBox.Show(
                 $"以下值不存在，未添加：\n{string.Join("\n", invalid)}",
                 "部分无效", MessageBoxButton.OK, MessageBoxImage.Warning);
         }
         else if (duplicated.Count > 0 && added == 0)
         {
             // 全部重复
-            MessageBox.Show(
+            WPF_MES.Shared.ThemedMessageBox.Show(
                 $"以下值已存在：\n{string.Join("\n", duplicated)}",
                 "提示", MessageBoxButton.OK, MessageBoxImage.Information);
         }
@@ -275,7 +275,7 @@ public partial class ReworkViewModel : ObservableObject
             }
             else if (uniqueRoutes.Count > 1)
             {
-                MessageBox.Show("查询结果的流程不唯一，请检查条件。", "提示",
+                WPF_MES.Shared.ThemedMessageBox.Show("查询结果的流程不唯一，请检查条件。", "提示",
                     MessageBoxButton.OK, MessageBoxImage.Warning);
                 RouteName = string.Empty;
                 ProcessList.Clear();
@@ -291,7 +291,7 @@ public partial class ReworkViewModel : ObservableObject
         catch (Exception ex)
         {
             Logger.Error($"[REWORK] Query failed: {ex.Message}");
-            MessageBox.Show("查询失败：" + ex.Message, "错误",
+            WPF_MES.Shared.ThemedMessageBox.Show("查询失败：" + ex.Message, "错误",
                 MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }
@@ -312,7 +312,7 @@ public partial class ReworkViewModel : ObservableObject
 
             if (ProcessList.Count == 0)
             {
-                MessageBox.Show("未找到该流程的工序步骤。", "提示",
+                WPF_MES.Shared.ThemedMessageBox.Show("未找到该流程的工序步骤。", "提示",
                     MessageBoxButton.OK, MessageBoxImage.Information);
             }
             else
@@ -324,7 +324,7 @@ public partial class ReworkViewModel : ObservableObject
         catch (Exception ex)
         {
             Logger.Error($"[REWORK] Load processes failed: {ex.Message}");
-            MessageBox.Show("加载工序失败：" + ex.Message, "错误",
+            WPF_MES.Shared.ThemedMessageBox.Show("加载工序失败：" + ex.Message, "错误",
                 MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }
@@ -345,7 +345,7 @@ public partial class ReworkViewModel : ObservableObject
         string wo = NewWorkOrder.Trim();
         if (wo.Length == 0)
         {
-            MessageBox.Show("工单号不能为空。", "输入错误",
+            WPF_MES.Shared.ThemedMessageBox.Show("工单号不能为空。", "输入错误",
                 MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
@@ -355,7 +355,7 @@ public partial class ReworkViewModel : ObservableObject
             string route = SajetCommonService.GetRouteByWorkOrder(wo);
             if (string.IsNullOrEmpty(route))
             {
-                MessageBox.Show("未找到该工单或工单未分配流程。", "提示",
+                WPF_MES.Shared.ThemedMessageBox.Show("未找到该工单或工单未分配流程。", "提示",
                     MessageBoxButton.OK, MessageBoxImage.Warning);
                 RouteName = string.Empty;
                 ProcessList.Clear();
@@ -368,7 +368,7 @@ public partial class ReworkViewModel : ObservableObject
         catch (Exception ex)
         {
             Logger.Error($"[REWORK] Load route failed: {ex.Message}");
-            MessageBox.Show("查询失败：" + ex.Message, "错误",
+            WPF_MES.Shared.ThemedMessageBox.Show("查询失败：" + ex.Message, "错误",
                 MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }
@@ -381,7 +381,7 @@ public partial class ReworkViewModel : ObservableObject
         // 1. 检查条件
         if (_conditions.IsEmpty)
         {
-            MessageBox.Show("请先添加查询条件。", "提示",
+            WPF_MES.Shared.ThemedMessageBox.Show("请先添加查询条件。", "提示",
                 MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
@@ -392,7 +392,7 @@ public partial class ReworkViewModel : ObservableObject
 
         if (route.Length == 0 || process.Length == 0)
         {
-            MessageBox.Show("流程或工序不能为空。", "错误",
+            WPF_MES.Shared.ThemedMessageBox.Show("流程或工序不能为空。", "错误",
                 MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
@@ -403,14 +403,14 @@ public partial class ReworkViewModel : ObservableObject
 
         if (routeId == 0)
         {
-            MessageBox.Show($"流程 [{route}] 不存在。", "错误",
+            WPF_MES.Shared.ThemedMessageBox.Show($"流程 [{route}] 不存在。", "错误",
                 MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
 
         if (processId == 0)
         {
-            MessageBox.Show($"工序 [{process}] 不存在。", "错误",
+            WPF_MES.Shared.ThemedMessageBox.Show($"工序 [{process}] 不存在。", "错误",
                 MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
@@ -422,7 +422,7 @@ public partial class ReworkViewModel : ObservableObject
             newWo = NewWorkOrder.Trim();
             if (newWo.Length == 0)
             {
-                MessageBox.Show("请输入工单号。", "错误",
+                WPF_MES.Shared.ThemedMessageBox.Show("请输入工单号。", "错误",
                     MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
@@ -437,7 +437,7 @@ public partial class ReworkViewModel : ObservableObject
             catch (Exception ex)
             {
                 Logger.Error($"[REWORK] Generate rework no failed: {ex.Message}");
-                MessageBox.Show("生成重工号失败：" + ex.Message, "错误",
+                WPF_MES.Shared.ThemedMessageBox.Show("生成重工号失败：" + ex.Message, "错误",
                     MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
@@ -482,13 +482,13 @@ public partial class ReworkViewModel : ObservableObject
                 ClearQc,
                 ClearParts);
 
-            MessageBox.Show($"执行成功。\n\n共影响 {affected} 条记录。", "提示",
+            WPF_MES.Shared.ThemedMessageBox.Show($"执行成功。\n\n共影响 {affected} 条记录。", "提示",
                 MessageBoxButton.OK, MessageBoxImage.Information);
         }
         catch (Exception ex)
         {
             Logger.Error($"[REWORK] Execute failed: {ex.Message}");
-            MessageBox.Show("执行失败：" + ex.Message, "错误",
+            WPF_MES.Shared.ThemedMessageBox.Show("执行失败：" + ex.Message, "错误",
                 MessageBoxButton.OK, MessageBoxImage.Error);
             return;
         }
@@ -514,7 +514,7 @@ public partial class ReworkViewModel : ObservableObject
         if (syncMessage != null)
             msg += "\n\n" + syncMessage;
 
-        MessageBox.Show(msg, "提示",
+        WPF_MES.Shared.ThemedMessageBox.Show(msg, "提示",
             MessageBoxButton.OK, MessageBoxImage.Information);
 
         // 8. 清空

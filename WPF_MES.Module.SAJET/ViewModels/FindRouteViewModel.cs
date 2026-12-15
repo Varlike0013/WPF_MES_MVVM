@@ -92,7 +92,7 @@ public partial class FindRouteViewModel : ObservableObject
         catch (Exception ex)
         {
             Logger.Error($"[FIND-ROUTE] Load routes failed: {ex.Message}");
-            MessageBox.Show("加载流程列表失败：" + ex.Message, "错误",
+            WPF_MES.Shared.ThemedMessageBox.Show("加载流程列表失败：" + ex.Message, "错误",
                 MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }
@@ -135,7 +135,7 @@ public partial class FindRouteViewModel : ObservableObject
         catch (Exception ex)
         {
             Logger.Error($"[FIND-ROUTE] Load steps failed: {ex.Message}");
-            MessageBox.Show("加载流程步骤失败：" + ex.Message, "错误",
+            WPF_MES.Shared.ThemedMessageBox.Show("加载流程步骤失败：" + ex.Message, "错误",
                 MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }
@@ -148,7 +148,7 @@ public partial class FindRouteViewModel : ObservableObject
         string sn = InputSn.Trim();
         if (sn.Length == 0)
         {
-            MessageBox.Show("请输入序列号。", "提示",
+            WPF_MES.Shared.ThemedMessageBox.Show("请输入序列号。", "提示",
                 MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
@@ -167,7 +167,7 @@ public partial class FindRouteViewModel : ObservableObject
 
             if (list.Count == 0)
             {
-                MessageBox.Show($"SN [{sn}] 未找到相关流程记录。", "提示",
+                WPF_MES.Shared.ThemedMessageBox.Show($"SN [{sn}] 未找到相关流程记录。", "提示",
                     MessageBoxButton.OK, MessageBoxImage.Information);
                 StatusMessage = $"SN [{sn}]：无记录";
             }
@@ -181,7 +181,7 @@ public partial class FindRouteViewModel : ObservableObject
         catch (Exception ex)
         {
             Logger.Error($"[FIND-ROUTE] Search SN failed: {ex.Message}");
-            MessageBox.Show("查询失败：" + ex.Message, "错误",
+            WPF_MES.Shared.ThemedMessageBox.Show("查询失败：" + ex.Message, "错误",
                 MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }
@@ -196,7 +196,7 @@ public partial class FindRouteViewModel : ObservableObject
 
         if (checkedItems.Count != 2)
         {
-            MessageBox.Show("必须且只能选择两个流程。", "提示",
+            WPF_MES.Shared.ThemedMessageBox.Show("必须且只能选择两个流程。", "提示",
                 MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
@@ -214,7 +214,7 @@ public partial class FindRouteViewModel : ObservableObject
 
         if (string.IsNullOrEmpty(pack) || string.IsNullOrEmpty(dip))
         {
-            MessageBox.Show(
+            WPF_MES.Shared.ThemedMessageBox.Show(
                 "未找到以 P 开头的流程，请确保选择了一个 Pack 流程和一个 Dip 流程。",
                 "提示", MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
@@ -257,14 +257,14 @@ public partial class FindRouteViewModel : ObservableObject
 
             if (matched.Count == 0)
             {
-                MessageBox.Show("未找到符合条件的重工流程。", "提示",
+                WPF_MES.Shared.ThemedMessageBox.Show("未找到符合条件的重工流程。", "提示",
                     MessageBoxButton.OK, MessageBoxImage.Information);
             }
         }
         catch (Exception ex)
         {
             Logger.Error($"[FIND-ROUTE] Search rework failed: {ex.Message}");
-            MessageBox.Show("查询失败：" + ex.Message, "错误",
+            WPF_MES.Shared.ThemedMessageBox.Show("查询失败：" + ex.Message, "错误",
                 MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }
@@ -291,7 +291,7 @@ public partial class FindRouteViewModel : ObservableObject
         // 校验 dip/pack
         if (string.IsNullOrEmpty(_dip) || string.IsNullOrEmpty(_pack))
         {
-            MessageBox.Show("请先查询并选择有效的 DIP 和 PACK 流程。", "提示",
+            WPF_MES.Shared.ThemedMessageBox.Show("请先查询并选择有效的 DIP 和 PACK 流程。", "提示",
                 MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
@@ -310,7 +310,7 @@ public partial class FindRouteViewModel : ObservableObject
         string newRoute = dialog.GetValue("value").Trim();
         if (newRoute.Length == 0)
         {
-            MessageBox.Show("新流程名称不能为空。", "提示",
+            WPF_MES.Shared.ThemedMessageBox.Show("新流程名称不能为空。", "提示",
                 MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
@@ -319,7 +319,7 @@ public partial class FindRouteViewModel : ObservableObject
         string empNo = CurrentUser.UserNo;
         if (string.IsNullOrEmpty(empNo))
         {
-            MessageBox.Show("未获取到当前用户信息。", "错误",
+            WPF_MES.Shared.ThemedMessageBox.Show("未获取到当前用户信息。", "错误",
                 MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
@@ -333,12 +333,12 @@ public partial class FindRouteViewModel : ObservableObject
 
             if (string.IsNullOrEmpty(result))
             {
-                MessageBox.Show("操作成功。", "成功",
+                WPF_MES.Shared.ThemedMessageBox.Show("操作成功。", "成功",
                     MessageBoxButton.OK, MessageBoxImage.Information);
             }
             else
             {
-                MessageBox.Show(result, "执行结果",
+                WPF_MES.Shared.ThemedMessageBox.Show(result, "执行结果",
                     MessageBoxButton.OK, MessageBoxImage.Information);
             }
 
@@ -348,7 +348,7 @@ public partial class FindRouteViewModel : ObservableObject
         catch (Exception ex)
         {
             Logger.Error($"[FIND-ROUTE] AddAsNewRoute failed: {ex.Message}");
-            MessageBox.Show("添加失败：" + ex.Message, "错误",
+            WPF_MES.Shared.ThemedMessageBox.Show("添加失败：" + ex.Message, "错误",
                 MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }

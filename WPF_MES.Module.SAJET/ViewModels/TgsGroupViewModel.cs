@@ -66,7 +66,7 @@ public partial class TgsGroupViewModel : ObservableObject
         string input = InputText.Trim();
         if (input.Length == 0)
         {
-            MessageBox.Show("请输入查询内容。", "输入错误",
+            WPF_MES.Shared.ThemedMessageBox.Show("请输入查询内容。", "输入错误",
                 MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
@@ -97,7 +97,7 @@ public partial class TgsGroupViewModel : ObservableObject
         catch (Exception ex)
         {
             Logger.Error($"[TGS] Query failed: {ex.Message}");
-            MessageBox.Show("查询失败：" + ex.Message, "错误",
+            WPF_MES.Shared.ThemedMessageBox.Show("查询失败：" + ex.Message, "错误",
                 MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }
@@ -348,7 +348,7 @@ public partial class TgsGroupViewModel : ObservableObject
     {
         if (string.IsNullOrEmpty(ProcName))
         {
-            MessageBox.Show("请先选择一个存储过程。", "提示",
+            WPF_MES.Shared.ThemedMessageBox.Show("请先选择一个存储过程。", "提示",
                 MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
@@ -359,7 +359,7 @@ public partial class TgsGroupViewModel : ObservableObject
 
             if (inParams.Count == 0 && outParams.Count == 0)
             {
-                MessageBox.Show("未获取到参数信息，请检查权限。", "提示",
+                WPF_MES.Shared.ThemedMessageBox.Show("未获取到参数信息，请检查权限。", "提示",
                     MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
@@ -378,7 +378,7 @@ public partial class TgsGroupViewModel : ObservableObject
         catch (Exception ex)
         {
             Logger.Error($"[TGS] Build failed: {ex.Message}");
-            MessageBox.Show("构建失败：" + ex.Message, "错误",
+            WPF_MES.Shared.ThemedMessageBox.Show("构建失败：" + ex.Message, "错误",
                 MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }
@@ -390,7 +390,7 @@ public partial class TgsGroupViewModel : ObservableObject
     {
         if (string.IsNullOrEmpty(ProcName))
         {
-            MessageBox.Show("请先选择存储过程。", "提示",
+            WPF_MES.Shared.ThemedMessageBox.Show("请先选择存储过程。", "提示",
                 MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
@@ -410,13 +410,13 @@ public partial class TgsGroupViewModel : ObservableObject
 
             Logger.Info($"[TGS] Execute OK: {ProcName}, outs={results.Count}");
 
-            MessageBox.Show("执行完成。", "成功",
+            WPF_MES.Shared.ThemedMessageBox.Show("执行完成。", "成功",
                 MessageBoxButton.OK, MessageBoxImage.Information);
         }
         catch (Exception ex)
         {
             Logger.Error($"[TGS] Execute failed: {ex.Message}");
-            MessageBox.Show("执行失败：" + ex.Message, "错误",
+            WPF_MES.Shared.ThemedMessageBox.Show("执行失败：" + ex.Message, "错误",
                 MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }

@@ -252,7 +252,7 @@ public partial class PixelEditorViewModel : ObservableObject
             var bitmap = new BitmapImage(new Uri(dlg.FileName));
             if (bitmap.PixelWidth > 128 || bitmap.PixelHeight > 128)
             {
-                MessageBox.Show("图片过大，请选择宽高不超过 128 像素的图片。", "提示", MessageBoxButton.OK, MessageBoxImage.Warning);
+                WPF_MES.Shared.ThemedMessageBox.Show("图片过大，请选择宽高不超过 128 像素的图片。", "提示", MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
 
@@ -280,7 +280,7 @@ public partial class PixelEditorViewModel : ObservableObject
         }
         catch (Exception ex)
         {
-            MessageBox.Show($"加载失败: {ex.Message}");
+            WPF_MES.Shared.ThemedMessageBox.Show($"加载失败: {ex.Message}");
         }
     }
 
@@ -312,11 +312,11 @@ public partial class PixelEditorViewModel : ObservableObject
             encoder.Frames.Add(BitmapFrame.Create(writeableBitmap));
             encoder.Save(fs);
 
-            MessageBox.Show("保存成功！");
+            WPF_MES.Shared.ThemedMessageBox.Show("保存成功！");
         }
         catch (Exception ex)
         {
-            MessageBox.Show($"保存失败: {ex.Message}");
+            WPF_MES.Shared.ThemedMessageBox.Show($"保存失败: {ex.Message}");
         }
     }
     [RelayCommand]
@@ -324,7 +324,7 @@ public partial class PixelEditorViewModel : ObservableObject
     {
         if (Pixels.Count == 0)
         {
-            MessageBox.Show("画布为空，没有可导出的颜色信息。", "提示", MessageBoxButton.OK, MessageBoxImage.Warning);
+            WPF_MES.Shared.ThemedMessageBox.Show("画布为空，没有可导出的颜色信息。", "提示", MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
 
@@ -380,11 +380,11 @@ public partial class PixelEditorViewModel : ObservableObject
             // 3. 写入文件 (使用 UTF-8 编码防止中文乱码)
             File.WriteAllText(dlg.FileName, sb.ToString(), Encoding.UTF8);
 
-            MessageBox.Show($"颜色信息已成功导出！\n共统计 {colorStats.Count} 种颜色。", "导出成功", MessageBoxButton.OK, MessageBoxImage.Information);
+            WPF_MES.Shared.ThemedMessageBox.Show($"颜色信息已成功导出！\n共统计 {colorStats.Count} 种颜色。", "导出成功", MessageBoxButton.OK, MessageBoxImage.Information);
         }
         catch (Exception ex)
         {
-            MessageBox.Show($"导出失败: {ex.Message}", "错误", MessageBoxButton.OK, MessageBoxImage.Error);
+            WPF_MES.Shared.ThemedMessageBox.Show($"导出失败: {ex.Message}", "错误", MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }
     // ========== 1. 导出点阵 TXT ==========
@@ -407,7 +407,7 @@ public partial class PixelEditorViewModel : ObservableObject
             string charPool = ".123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
             if (colorStats.Count > charPool.Length)
             {
-                MessageBox.Show($"颜色种类超过了 {charPool.Length} 种，无法生成点阵字符！", "错误");
+                WPF_MES.Shared.ThemedMessageBox.Show($"颜色种类超过了 {charPool.Length} 种，无法生成点阵字符！", "错误");
                 return;
             }
 
@@ -445,11 +445,11 @@ public partial class PixelEditorViewModel : ObservableObject
             }
 
             File.WriteAllText(dlg.FileName, sb.ToString(), Encoding.UTF8);
-            MessageBox.Show("点阵文件导出成功！", "成功");
+            WPF_MES.Shared.ThemedMessageBox.Show("点阵文件导出成功！", "成功");
         }
         catch (Exception ex)
         {
-            MessageBox.Show($"导出失败: {ex.Message}");
+            WPF_MES.Shared.ThemedMessageBox.Show($"导出失败: {ex.Message}");
         }
     }
 
@@ -515,7 +515,7 @@ public partial class PixelEditorViewModel : ObservableObject
 
             if (width <= 0 || height <= 0 || matrixLines.Count != height)
             {
-                MessageBox.Show("文件格式不正确或尺寸不匹配！", "解析失败");
+                WPF_MES.Shared.ThemedMessageBox.Show("文件格式不正确或尺寸不匹配！", "解析失败");
                 return;
             }
 
@@ -539,11 +539,11 @@ public partial class PixelEditorViewModel : ObservableObject
                 }
             }
             RefreshColorGroups();
-            MessageBox.Show("点阵文件导入成功！", "成功");
+            WPF_MES.Shared.ThemedMessageBox.Show("点阵文件导入成功！", "成功");
         }
         catch (Exception ex)
         {
-            MessageBox.Show($"导入失败: {ex.Message}");
+            WPF_MES.Shared.ThemedMessageBox.Show($"导入失败: {ex.Message}");
         }
     }
 
@@ -561,7 +561,7 @@ public partial class PixelEditorViewModel : ObservableObject
 
             if (matches.Count == 0)
             {
-                MessageBox.Show("替换格式不正确，请使用 {[#FFFFFF,#000000]} 格式", "提示");
+                WPF_MES.Shared.ThemedMessageBox.Show("替换格式不正确，请使用 {[#FFFFFF,#000000]} 格式", "提示");
                 return;
             }
 
@@ -586,16 +586,16 @@ public partial class PixelEditorViewModel : ObservableObject
             if (replaceCount > 0)
             {
                 RefreshColorGroups();
-                MessageBox.Show($"成功替换了 {replaceCount} 个像素的颜色！", "完成");
+                WPF_MES.Shared.ThemedMessageBox.Show($"成功替换了 {replaceCount} 个像素的颜色！", "完成");
             }
             else
             {
-                MessageBox.Show("画布上没有找到需要替换的旧颜色。", "提示");
+                WPF_MES.Shared.ThemedMessageBox.Show("画布上没有找到需要替换的旧颜色。", "提示");
             }
         }
         catch (Exception ex)
         {
-            MessageBox.Show($"替换失败，请检查颜色格式。错误: {ex.Message}");
+            WPF_MES.Shared.ThemedMessageBox.Show($"替换失败，请检查颜色格式。错误: {ex.Message}");
         }
     }
 }

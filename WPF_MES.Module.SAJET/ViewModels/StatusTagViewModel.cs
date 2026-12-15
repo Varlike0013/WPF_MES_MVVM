@@ -74,7 +74,7 @@ public partial class StatusTagViewModel : ObservableObject
 
             if (serials.Count > 1)
             {
-                var r = MessageBox.Show(
+                var r = WPF_MES.Shared.ThemedMessageBox.Show(
                     $"查询到 {serials.Count} 个匹配的序列号，显示第一个：{serials[0]}\n\n继续？",
                     "提示", MessageBoxButton.YesNo, MessageBoxImage.Information);
                 if (r != MessageBoxResult.Yes) return;
@@ -91,7 +91,7 @@ public partial class StatusTagViewModel : ObservableObject
         catch (Exception ex)
         {
             Logger.Error($"[STATUS] Search failed: {ex.Message}");
-            MessageBox.Show("查询失败：" + ex.Message, "错误",
+            WPF_MES.Shared.ThemedMessageBox.Show("查询失败：" + ex.Message, "错误",
                 MessageBoxButton.OK, MessageBoxImage.Error);
             ClearAll();
         }
@@ -100,7 +100,7 @@ public partial class StatusTagViewModel : ObservableObject
     [RelayCommand]
     private void Export()
     {
-        MessageBox.Show("导出功能尚未实现。", "提示",
+        WPF_MES.Shared.ThemedMessageBox.Show("导出功能尚未实现。", "提示",
             MessageBoxButton.OK, MessageBoxImage.Information);
     }
 
@@ -150,7 +150,7 @@ public partial class StatusTagViewModel : ObservableObject
         catch (Exception ex)
         {
             Logger.Error($"[STATUS] Load travel failed: {ex.Message}");
-            MessageBox.Show("加载流程表失败：" + ex.Message, "错误",
+            WPF_MES.Shared.ThemedMessageBox.Show("加载流程表失败：" + ex.Message, "错误",
                 MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }
@@ -166,7 +166,7 @@ public partial class StatusTagViewModel : ObservableObject
         catch (Exception ex)
         {
             Logger.Error($"[STATUS] Load parts failed: {ex.Message}");
-            MessageBox.Show("加载料件表失败：" + ex.Message, "错误",
+            WPF_MES.Shared.ThemedMessageBox.Show("加载料件表失败：" + ex.Message, "错误",
                 MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }
@@ -181,7 +181,7 @@ public partial class StatusTagViewModel : ObservableObject
         catch (Exception ex)
         {
             Logger.Error($"[STATUS] Load rework failed: {ex.Message}");
-            MessageBox.Show("加载重工表失败：" + ex.Message, "错误",
+            WPF_MES.Shared.ThemedMessageBox.Show("加载重工表失败：" + ex.Message, "错误",
                 MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }

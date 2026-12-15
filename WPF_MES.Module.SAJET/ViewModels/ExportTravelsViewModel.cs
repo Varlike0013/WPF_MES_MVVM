@@ -106,7 +106,7 @@ public partial class ExportTravelsViewModel : ObservableObject
         catch (Exception ex)
         {
             Logger.Error($"[TRAVEL] Load lines failed: {ex.Message}");
-            MessageBox.Show("加载产线失败：" + ex.Message, "错误",
+            WPF_MES.Shared.ThemedMessageBox.Show("加载产线失败：" + ex.Message, "错误",
                 MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }
@@ -118,7 +118,7 @@ public partial class ExportTravelsViewModel : ObservableObject
     {
         if (EndTime < StartTime)
         {
-            MessageBox.Show("结束时间不能早于起始时间。", "提示",
+            WPF_MES.Shared.ThemedMessageBox.Show("结束时间不能早于起始时间。", "提示",
                 MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
@@ -146,14 +146,14 @@ public partial class ExportTravelsViewModel : ObservableObject
 
             if (list.Count == 0)
             {
-                MessageBox.Show("未找到符合条件的记录。", "提示",
+                WPF_MES.Shared.ThemedMessageBox.Show("未找到符合条件的记录。", "提示",
                     MessageBoxButton.OK, MessageBoxImage.Information);
             }
         }
         catch (Exception ex)
         {
             Logger.Error($"[TRAVEL] Search failed: {ex.Message}");
-            MessageBox.Show("查询失败：" + ex.Message, "错误",
+            WPF_MES.Shared.ThemedMessageBox.Show("查询失败：" + ex.Message, "错误",
                 MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }
@@ -165,7 +165,7 @@ public partial class ExportTravelsViewModel : ObservableObject
     {
         if (ResultItems.Count == 0)
         {
-            MessageBox.Show("没有数据可导出。", "提示",
+            WPF_MES.Shared.ThemedMessageBox.Show("没有数据可导出。", "提示",
                 MessageBoxButton.OK, MessageBoxImage.Information);
             return;
         }
@@ -213,7 +213,7 @@ public partial class ExportTravelsViewModel : ObservableObject
 
             Logger.Info($"[TRAVEL] Export OK: {dialog.FileName}, {ResultItems.Count} rows");
 
-            var result = MessageBox.Show(
+            var result = WPF_MES.Shared.ThemedMessageBox.Show(
                 $"导出成功！\n\n文件：{dialog.FileName}\n\n是否打开文件？",
                 "提示", MessageBoxButton.YesNo, MessageBoxImage.Information);
 
@@ -229,7 +229,7 @@ public partial class ExportTravelsViewModel : ObservableObject
         catch (Exception ex)
         {
             Logger.Error($"[TRAVEL] Export failed: {ex.Message}");
-            MessageBox.Show("导出失败：" + ex.Message, "错误",
+            WPF_MES.Shared.ThemedMessageBox.Show("导出失败：" + ex.Message, "错误",
                 MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }

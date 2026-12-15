@@ -107,7 +107,7 @@ public partial class CartonInfoViewModel : ObservableObject
     {
         if (SelectedInputType == null)
         {
-            MessageBox.Show("请选择输入类型。", "提示",
+            WPF_MES.Shared.ThemedMessageBox.Show("请选择输入类型。", "提示",
                 MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
@@ -115,7 +115,7 @@ public partial class CartonInfoViewModel : ObservableObject
         string text = InputText.Trim();
         if (text.Length == 0)
         {
-            MessageBox.Show("不能为空。", "输入错误",
+            WPF_MES.Shared.ThemedMessageBox.Show("不能为空。", "输入错误",
                 MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
@@ -150,7 +150,7 @@ public partial class CartonInfoViewModel : ObservableObject
             catch (Exception ex)
             {
                 Logger.Error($"[REWORK] Check exists failed: {ex.Message}");
-                MessageBox.Show("校验失败：" + ex.Message, "错误",
+                WPF_MES.Shared.ThemedMessageBox.Show("校验失败：" + ex.Message, "错误",
                     MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
@@ -177,14 +177,14 @@ public partial class CartonInfoViewModel : ObservableObject
         // 4. 提示
         if (invalid.Count > 0)
         {
-            MessageBox.Show(
+            WPF_MES.Shared.ThemedMessageBox.Show(
                 $"以下值不存在，未添加：\n{string.Join("\n", invalid)}",
                 "部分无效", MessageBoxButton.OK, MessageBoxImage.Warning);
         }
         else if (duplicated.Count > 0 && added == 0)
         {
             // 全部重复
-            MessageBox.Show(
+            WPF_MES.Shared.ThemedMessageBox.Show(
                 $"以下值已存在：\n{string.Join("\n", duplicated)}",
                 "提示", MessageBoxButton.OK, MessageBoxImage.Information);
         }
@@ -248,7 +248,7 @@ public partial class CartonInfoViewModel : ObservableObject
         catch (Exception ex)
         {
             Logger.Error($"[CARTON] Search failed: {ex.Message}");
-            MessageBox.Show("查询失败：" + ex.Message, "错误",
+            WPF_MES.Shared.ThemedMessageBox.Show("查询失败：" + ex.Message, "错误",
                 MessageBoxButton.OK, MessageBoxImage.Error);
             ResultItems.Clear();
             StatusMessage = "查询失败";
@@ -262,28 +262,28 @@ public partial class CartonInfoViewModel : ObservableObject
     {
         if (string.IsNullOrEmpty(EditCartonNo))
         {
-            MessageBox.Show("请先在表格中选择一条记录。", "提示",
+            WPF_MES.Shared.ThemedMessageBox.Show("请先在表格中选择一条记录。", "提示",
                 MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
 
         if (string.IsNullOrWhiteSpace(EditWorkOrder))
         {
-            MessageBox.Show("工单不能为空。", "提示",
+            WPF_MES.Shared.ThemedMessageBox.Show("工单不能为空。", "提示",
                 MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
 
         if (EditQty < 0)
         {
-            MessageBox.Show("数量必须为非负整数。", "提示",
+            WPF_MES.Shared.ThemedMessageBox.Show("数量必须为非负整数。", "提示",
                 MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
 
         if (SelectedStatus == null)
         {
-            MessageBox.Show("请选择状态。", "提示",
+            WPF_MES.Shared.ThemedMessageBox.Show("请选择状态。", "提示",
                 MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
@@ -296,7 +296,7 @@ public partial class CartonInfoViewModel : ObservableObject
 
         if (!woChanged && !packWoChanged && !qtyChanged && !statusChanged)
         {
-            MessageBox.Show("没有需要更新的内容。", "提示",
+            WPF_MES.Shared.ThemedMessageBox.Show("没有需要更新的内容。", "提示",
                 MessageBoxButton.OK, MessageBoxImage.Information);
             return;
         }
@@ -313,7 +313,7 @@ public partial class CartonInfoViewModel : ObservableObject
             changes.Add($"状态：{_oldStatus} → {SelectedStatus.Value}");
 
         // 确认
-        var confirm = MessageBox.Show(
+        var confirm = WPF_MES.Shared.ThemedMessageBox.Show(
             $"箱号：{EditCartonNo}\n\n" +
             string.Join("\n", changes) + "\n\n" +
             "确定要更新吗？",
@@ -337,7 +337,7 @@ public partial class CartonInfoViewModel : ObservableObject
 
             Logger.Info($"[CARTON] Update OK: {EditCartonNo}, affected={affected}");
 
-            MessageBox.Show($"更新成功（共影响 {affected} 条记录）。", "提示",
+            WPF_MES.Shared.ThemedMessageBox.Show($"更新成功（共影响 {affected} 条记录）。", "提示",
                 MessageBoxButton.OK, MessageBoxImage.Information);
 
             // 刷新列表
@@ -346,7 +346,7 @@ public partial class CartonInfoViewModel : ObservableObject
         catch (Exception ex)
         {
             Logger.Error($"[CARTON] Update failed: {ex.Message}");
-            MessageBox.Show("更新失败：" + ex.Message, "错误",
+            WPF_MES.Shared.ThemedMessageBox.Show("更新失败：" + ex.Message, "错误",
                 MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }
@@ -375,7 +375,7 @@ public partial class CartonInfoViewModel : ObservableObject
         string cartonNo = WqcCartonNo.Trim();
         if (cartonNo.Length == 0)
         {
-            MessageBox.Show("请输入箱号。", "提示",
+            WPF_MES.Shared.ThemedMessageBox.Show("请输入箱号。", "提示",
                 MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
@@ -388,7 +388,7 @@ public partial class CartonInfoViewModel : ObservableObject
 
             if (result == "OK")
             {
-                MessageBox.Show($"箱号 {cartonNo} 已退出 QC。", "成功",
+                WPF_MES.Shared.ThemedMessageBox.Show($"箱号 {cartonNo} 已退出 QC。", "成功",
                     MessageBoxButton.OK, MessageBoxImage.Information);
                 WqcCartonNo = string.Empty;
 
@@ -397,34 +397,34 @@ public partial class CartonInfoViewModel : ObservableObject
             }
             else if (result == "DELETE FAILED")
             {
-                MessageBox.Show("退出失败，未影响任何记录。", "操作失败",
+                WPF_MES.Shared.ThemedMessageBox.Show("退出失败，未影响任何记录。", "操作失败",
                     MessageBoxButton.OK, MessageBoxImage.Warning);
             }
             else if (result.StartsWith("NO_DATA_FOUND"))
             {
-                MessageBox.Show($"未找到匹配的箱号记录：{cartonNo}。", "未找到数据",
+                WPF_MES.Shared.ThemedMessageBox.Show($"未找到匹配的箱号记录：{cartonNo}。", "未找到数据",
                     MessageBoxButton.OK, MessageBoxImage.Warning);
             }
             else if (result.StartsWith("ERROR:"))
             {
-                MessageBox.Show(result.Substring(6).Trim(), "执行错误",
+                WPF_MES.Shared.ThemedMessageBox.Show(result.Substring(6).Trim(), "执行错误",
                     MessageBoxButton.OK, MessageBoxImage.Error);
             }
             else if (string.IsNullOrEmpty(result))
             {
-                MessageBox.Show("操作未返回结果，请重试。", "未知结果",
+                WPF_MES.Shared.ThemedMessageBox.Show("操作未返回结果，请重试。", "未知结果",
                     MessageBoxButton.OK, MessageBoxImage.Warning);
             }
             else
             {
-                MessageBox.Show(result, "执行结果",
+                WPF_MES.Shared.ThemedMessageBox.Show(result, "执行结果",
                     MessageBoxButton.OK, MessageBoxImage.Information);
             }
         }
         catch (Exception ex)
         {
             Logger.Error($"[CARTON] WQC failed: {ex.Message}");
-            MessageBox.Show("操作失败：" + ex.Message, "错误",
+            WPF_MES.Shared.ThemedMessageBox.Show("操作失败：" + ex.Message, "错误",
                 MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }
@@ -435,7 +435,7 @@ public partial class CartonInfoViewModel : ObservableObject
     {
         if (_conditions.IsEmpty)
         {
-            MessageBox.Show("请先添加箱号或工单条件。", "提示",
+            WPF_MES.Shared.ThemedMessageBox.Show("请先添加箱号或工单条件。", "提示",
                 MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
@@ -451,7 +451,7 @@ public partial class CartonInfoViewModel : ObservableObject
             condDesc.Add($"工单：{string.Join(", ", workOrders)}");
 
         // 确认
-        var confirm = MessageBox.Show(
+        var confirm = WPF_MES.Shared.ThemedMessageBox.Show(
             $"确定要将以下条件的记录状态更新为「{statusDisplay}」吗？\n\n" +
             string.Join("\n", condDesc) + "\n\n" +
             "此操作将影响所有匹配的记录。",
@@ -470,12 +470,12 @@ public partial class CartonInfoViewModel : ObservableObject
             Logger.Info($"[CARTON] BatchUpdateStatus {statusDisplay}, affected={affected}");
             if (affected == 0)
             {
-                MessageBox.Show("没有匹配的记录需要更新。", "提示",
+                WPF_MES.Shared.ThemedMessageBox.Show("没有匹配的记录需要更新。", "提示",
                     MessageBoxButton.OK, MessageBoxImage.Information);
                 return;
             }
 
-            MessageBox.Show($"已将 {affected} 条记录更新为「{statusDisplay}」。", "成功",
+            WPF_MES.Shared.ThemedMessageBox.Show($"已将 {affected} 条记录更新为「{statusDisplay}」。", "成功",
                 MessageBoxButton.OK, MessageBoxImage.Information);
 
             // 刷新
@@ -484,7 +484,7 @@ public partial class CartonInfoViewModel : ObservableObject
         catch (Exception ex)
         {
             Logger.Error($"[CARTON] BatchUpdateStatus failed: {ex.Message}");
-            MessageBox.Show("操作失败：" + ex.Message, "错误",
+            WPF_MES.Shared.ThemedMessageBox.Show("操作失败：" + ex.Message, "错误",
                 MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }

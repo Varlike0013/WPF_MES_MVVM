@@ -32,7 +32,7 @@ public partial class SqlEditDialog : Window
     {
         if (QueryName.Length == 0 || SqlText.Length == 0)
         {
-            MessageBox.Show("名称和 SQL 语句不能为空。", "输入错误",
+            WPF_MES.Shared.ThemedMessageBox.Show("名称和 SQL 语句不能为空。", "输入错误",
                 MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }

@@ -88,7 +88,7 @@ public partial class AoiViewModel : ObservableObject
 
         _config.Save();
         StatusText = "配置已保存";
-        MessageBox.Show("配置信息已保存", "保存成功",
+        WPF_MES.Shared.ThemedMessageBox.Show("配置信息已保存", "保存成功",
             MessageBoxButton.OK, MessageBoxImage.Information);
     }
 
@@ -145,14 +145,14 @@ public partial class AoiViewModel : ObservableObject
             });
 
             StatusText = $"处理完成：成功 {ok}，失败 {fail}";
-            MessageBox.Show(
+            WPF_MES.Shared.ThemedMessageBox.Show(
                 $"处理完成\n成功: {ok} 个\n失败: {fail} 个\n已全部备份",
                 "完成", MessageBoxButton.OK, MessageBoxImage.Information);
         }
         catch (Exception ex)
         {
             Logger.Error($"[AOI] Execute failed: {ex.Message}");
-            MessageBox.Show($"处理失败：{ex.Message}", "错误",
+            WPF_MES.Shared.ThemedMessageBox.Show($"处理失败：{ex.Message}", "错误",
                 MessageBoxButton.OK, MessageBoxImage.Error);
         }
         finally
@@ -168,7 +168,7 @@ public partial class AoiViewModel : ObservableObject
     {
         if (IsWatching)
         {
-            MessageBox.Show("监控已在运行中", "提示",
+            WPF_MES.Shared.ThemedMessageBox.Show("监控已在运行中", "提示",
                 MessageBoxButton.OK, MessageBoxImage.Information);
             return;
         }
@@ -196,13 +196,13 @@ public partial class AoiViewModel : ObservableObject
     {
         if (string.IsNullOrWhiteSpace(DirPath) || !Directory.Exists(DirPath))
         {
-            MessageBox.Show("源文件夹无效，请先选择", "错误",
+            WPF_MES.Shared.ThemedMessageBox.Show("源文件夹无效，请先选择", "错误",
                 MessageBoxButton.OK, MessageBoxImage.Warning);
             return false;
         }
         if (string.IsNullOrWhiteSpace(BackupDir) || !Directory.Exists(BackupDir))
         {
-            MessageBox.Show("备份文件夹无效，请先选择", "错误",
+            WPF_MES.Shared.ThemedMessageBox.Show("备份文件夹无效，请先选择", "错误",
                 MessageBoxButton.OK, MessageBoxImage.Warning);
             return false;
         }
@@ -213,7 +213,7 @@ public partial class AoiViewModel : ObservableObject
     {
         if (Type is not ("TXT_BGA" or "TXT_NBGA"))
         {
-            MessageBox.Show($"未知的处理类型：{Type}", "错误",
+            WPF_MES.Shared.ThemedMessageBox.Show($"未知的处理类型：{Type}", "错误",
                 MessageBoxButton.OK, MessageBoxImage.Warning);
             return false;
         }

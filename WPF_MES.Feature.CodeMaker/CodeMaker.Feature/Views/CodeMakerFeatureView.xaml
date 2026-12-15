@@ -21,7 +21,7 @@
             <TabItem Style="{StaticResource FlatTabItem}" Header="CSV 数据">
                 <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="14">
                     <StackPanel DataContext="{Binding Csv}">
-                        <Border Background="{StaticResource CardBackgroundBrush}" BorderBrush="{StaticResource CardBorderBrush}" BorderThickness="1" CornerRadius="10" Padding="18">
+                        <Border Background="{StaticResource CardBackgroundBrush}" BorderBrush="{StaticResource CardBorderBrush}" BorderThickness="{StaticResource CardBorderThickness}" CornerRadius="{StaticResource CardCornerRadius}" Padding="18">
                             <StackPanel>
                                 <TextBlock Text="文件与解析设置" FontSize="15" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,0,0,12" />
                                 <Grid>
@@ -81,7 +81,7 @@
                             </StackPanel>
                         </Border>
 
-                        <Border Background="{StaticResource CardBackgroundBrush}" BorderBrush="{StaticResource CardBorderBrush}" BorderThickness="1" CornerRadius="10" Padding="18" Margin="0,12,0,0">
+                        <Border Background="{StaticResource CardBackgroundBrush}" BorderBrush="{StaticResource CardBorderBrush}" BorderThickness="{StaticResource CardBorderThickness}" CornerRadius="{StaticResource CardCornerRadius}" Padding="18" Margin="0,12,0,0">
                             <StackPanel>
                                 <TextBlock Text="数据预览" FontSize="15" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,0,0,12" />
                                 <DataGrid ItemsSource="{Binding PreviewTable}" Style="{StaticResource DataGridStyle}" AutoGenerateColumns="True" Height="280" />
@@ -95,7 +95,7 @@
             <TabItem Style="{StaticResource FlatTabItem}" Header="数据库配置">
                 <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="14">
                     <StackPanel DataContext="{Binding Database}">
-                        <Border Background="{StaticResource CardBackgroundBrush}" BorderBrush="{StaticResource CardBorderBrush}" BorderThickness="1" CornerRadius="10" Padding="18">
+                        <Border Background="{StaticResource CardBackgroundBrush}" BorderBrush="{StaticResource CardBorderBrush}" BorderThickness="{StaticResource CardBorderThickness}" CornerRadius="{StaticResource CardCornerRadius}" Padding="18">
                             <StackPanel>
                                 <TextBlock Text="连接配置" FontSize="15" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,0,0,12" />
                                 <Grid>
@@ -208,7 +208,7 @@
                             </StackPanel>
                         </Border>
 
-                        <Border Background="{StaticResource CardBackgroundBrush}" BorderBrush="{StaticResource CardBorderBrush}" BorderThickness="1" CornerRadius="10" Padding="18" Margin="0,12,0,0">
+                        <Border Background="{StaticResource CardBackgroundBrush}" BorderBrush="{StaticResource CardBorderBrush}" BorderThickness="{StaticResource CardBorderThickness}" CornerRadius="{StaticResource CardCornerRadius}" Padding="18" Margin="0,12,0,0">
                             <StackPanel>
                                 <TextBlock Text="查询取数" FontSize="15" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,0,0,12" />
                                 <TextBlock Text="仅允许 SELECT / WITH，单条语句，最多 2000 行。查完后选列再生成条码预览。"
@@ -245,7 +245,7 @@
             <TabItem Style="{StaticResource FlatTabItem}" Header="预览与导出">
                 <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="14">
                     <StackPanel DataContext="{Binding Preview}">
-                        <Border Background="{StaticResource CardBackgroundBrush}" BorderBrush="{StaticResource CardBorderBrush}" BorderThickness="1" CornerRadius="10" Padding="18">
+                        <Border Background="{StaticResource CardBackgroundBrush}" BorderBrush="{StaticResource CardBorderBrush}" BorderThickness="{StaticResource CardBorderThickness}" CornerRadius="{StaticResource CardCornerRadius}" Padding="18">
                             <StackPanel>
                                 <TextBlock Text="条码参数" FontSize="15" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,0,0,12" />
                                 <Grid>
@@ -299,7 +299,7 @@
                             </StackPanel>
                         </Border>
 
-                        <Border Background="{StaticResource CardBackgroundBrush}" BorderBrush="{StaticResource CardBorderBrush}" BorderThickness="1" CornerRadius="10" Padding="18" Margin="0,12,0,0">
+                        <Border Background="{StaticResource CardBackgroundBrush}" BorderBrush="{StaticResource CardBorderBrush}" BorderThickness="{StaticResource CardBorderThickness}" CornerRadius="{StaticResource CardCornerRadius}" Padding="18" Margin="0,12,0,0">
                             <StackPanel>
                                 <TextBlock Text="数据与预览" FontSize="15" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,0,0,12" />
                                 <Grid>
@@ -321,7 +321,7 @@
                             </StackPanel>
                         </Border>
 
-                        <Border Background="{StaticResource CardBackgroundBrush}" BorderBrush="{StaticResource CardBorderBrush}" BorderThickness="1" CornerRadius="10" Padding="18" Margin="0,12,0,0">
+                        <Border Background="{StaticResource CardBackgroundBrush}" BorderBrush="{StaticResource CardBorderBrush}" BorderThickness="{StaticResource CardBorderThickness}" CornerRadius="{StaticResource CardCornerRadius}" Padding="18" Margin="0,12,0,0">
                             <StackPanel>
                                 <TextBlock Text="保存" FontSize="15" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,0,0,12" />
                                 <Grid>

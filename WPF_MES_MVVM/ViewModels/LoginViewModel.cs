@@ -113,21 +113,21 @@ public partial class LoginViewModel : ObservableObject
 
         if (SelectedModule == null)
         {
-            MessageBox.Show("请选择要登录的系统。", "提示",
+            WPF_MES.Shared.ThemedMessageBox.Show("请选择要登录的系统。", "提示",
                 MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
 
         if (string.IsNullOrWhiteSpace(UserNo))
         {
-            MessageBox.Show("请输入用户名。", "提示",
+            WPF_MES.Shared.ThemedMessageBox.Show("请输入用户名。", "提示",
                 MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
 
         if (string.IsNullOrEmpty(password))
         {
-            MessageBox.Show("请输入密码。", "提示",
+            WPF_MES.Shared.ThemedMessageBox.Show("请输入密码。", "提示",
                 MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
@@ -147,7 +147,7 @@ public partial class LoginViewModel : ObservableObject
             }
             else
             {
-                MessageBox.Show(
+                WPF_MES.Shared.ThemedMessageBox.Show(
                     string.IsNullOrEmpty(result.Message) ? "用户名或密码错误。" : result.Message,
                     "登录失败",
                     MessageBoxButton.OK,
@@ -156,7 +156,7 @@ public partial class LoginViewModel : ObservableObject
         }
         catch (Exception ex)
         {
-            MessageBox.Show("登录失败：" + ex.Message, "错误",
+            WPF_MES.Shared.ThemedMessageBox.Show("登录失败：" + ex.Message, "错误",
                 MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }
@@ -178,7 +178,7 @@ public partial class LoginViewModel : ObservableObject
         var guestModule = SelectedModule ?? Modules.FirstOrDefault();
         if (guestModule is null)
         {
-            MessageBox.Show("无可用模块。", "提示",
+            WPF_MES.Shared.ThemedMessageBox.Show("无可用模块。", "提示",
                 MessageBoxButton.OK, MessageBoxImage.Warning);
             Logger.Warn("[LOGIN GUEST] Matched guest credentials but no module available.");
             return true;   // 已处理（失败），调用方不能再走 auth.Login

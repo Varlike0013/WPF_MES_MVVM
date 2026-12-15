@@ -116,7 +116,7 @@ public partial class SmtReelInfoViewModel : ObservableObject
         catch (Exception ex)
         {
             Logger.Error($"[SMTREEL] Refresh failed: {ex.Message}");
-            MessageBox.Show("加载站点/线别失败：" + ex.Message, "错误",
+            WPF_MES.Shared.ThemedMessageBox.Show("加载站点/线别失败：" + ex.Message, "错误",
                 MessageBoxButton.OK, MessageBoxImage.Error);
         }
         finally
@@ -149,19 +149,19 @@ public partial class SmtReelInfoViewModel : ObservableObject
     {
         if (string.IsNullOrWhiteSpace(SelectedSite))
         {
-            MessageBox.Show("请选择站点。", "提示",
+            WPF_MES.Shared.ThemedMessageBox.Show("请选择站点。", "提示",
                 MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
         if (string.IsNullOrWhiteSpace(SelectedLine))
         {
-            MessageBox.Show("请选择线别。", "提示",
+            WPF_MES.Shared.ThemedMessageBox.Show("请选择线别。", "提示",
                 MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
         if (!TryBuildInputTime(out DateTime inputTime))
         {
-            MessageBox.Show("时间格式无效，应为 yyyy-MM-dd HH:mm:ss", "输入错误",
+            WPF_MES.Shared.ThemedMessageBox.Show("时间格式无效，应为 yyyy-MM-dd HH:mm:ss", "输入错误",
                 MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
@@ -185,7 +185,7 @@ public partial class SmtReelInfoViewModel : ObservableObject
         catch (Exception ex)
         {
             Logger.Error($"[SMTREEL] Query failed: {ex.Message}");
-            MessageBox.Show("查询失败：" + ex.Message, "错误",
+            WPF_MES.Shared.ThemedMessageBox.Show("查询失败：" + ex.Message, "错误",
                 MessageBoxButton.OK, MessageBoxImage.Error);
         }
         finally
@@ -210,18 +210,18 @@ public partial class SmtReelInfoViewModel : ObservableObject
     {
         if (SelectedReel == null)
         {
-            MessageBox.Show("请先在表格中选择一条记录。", "提示",
+            WPF_MES.Shared.ThemedMessageBox.Show("请先在表格中选择一条记录。", "提示",
                 MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
         if (string.IsNullOrEmpty(EditActive))
         {
-            MessageBox.Show("请选择状态 (N/P/Y)。", "提示",
+            WPF_MES.Shared.ThemedMessageBox.Show("请选择状态 (N/P/Y)。", "提示",
                 MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
 
-        var confirm = MessageBox.Show(
+        var confirm = WPF_MES.Shared.ThemedMessageBox.Show(
             $"确定要将以下记录的状态修改为 \"{EditActive}\" 吗？\n\n" +
             $"NUMINDEX: {SelectedReel.NumIndex}\n料盘SN: {SelectedReel.ReelUpSn}",
             "确认保存", MessageBoxButton.YesNo, MessageBoxImage.Question);
@@ -234,7 +234,7 @@ public partial class SmtReelInfoViewModel : ObservableObject
 
             if (rows == 0)
             {
-                MessageBox.Show("更新失败，未找到匹配记录。", "错误",
+                WPF_MES.Shared.ThemedMessageBox.Show("更新失败，未找到匹配记录。", "错误",
                     MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
@@ -244,7 +244,7 @@ public partial class SmtReelInfoViewModel : ObservableObject
         catch (Exception ex)
         {
             Logger.Error($"[SMTREEL] Update failed: {ex.Message}");
-            MessageBox.Show("更新失败：" + ex.Message, "错误",
+            WPF_MES.Shared.ThemedMessageBox.Show("更新失败：" + ex.Message, "错误",
                 MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }
@@ -256,7 +256,7 @@ public partial class SmtReelInfoViewModel : ObservableObject
     {
         if (SelectedReel == null)
         {
-            MessageBox.Show("请先在表格中选择一条记录。", "提示",
+            WPF_MES.Shared.ThemedMessageBox.Show("请先在表格中选择一条记录。", "提示",
                 MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
@@ -268,13 +268,13 @@ public partial class SmtReelInfoViewModel : ObservableObject
             int count = SmtReelInfoService.GetReelUpSnCount(sn);
             if (count <= 1)
             {
-                MessageBox.Show(
+                WPF_MES.Shared.ThemedMessageBox.Show(
                     $"Reel SN \"{sn}\" 仅有一条记录，\n为保证数据完整性，必须至少保留一条记录。",
                     "无法删除", MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
 
-            var confirm = MessageBox.Show(
+            var confirm = WPF_MES.Shared.ThemedMessageBox.Show(
                 $"确定要删除以下记录吗？\n\n" +
                 $"NUMINDEX: {SelectedReel.NumIndex}\nReel SN: {sn}\n" +
                 $"该 SN 当前共有 {count} 条记录，删除后保留 {count - 1} 条。\n\n" +
@@ -285,7 +285,7 @@ public partial class SmtReelInfoViewModel : ObservableObject
             int rows = SmtReelInfoService.DeleteReel(SelectedReel.NumIndex, sn);
             if (rows == 0)
             {
-                MessageBox.Show("删除失败，未找到匹配记录。", "错误",
+                WPF_MES.Shared.ThemedMessageBox.Show("删除失败，未找到匹配记录。", "错误",
                     MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
@@ -294,7 +294,7 @@ public partial class SmtReelInfoViewModel : ObservableObject
         catch (Exception ex)
         {
             Logger.Error($"[SMTREEL] Delete failed: {ex.Message}");
-            MessageBox.Show("删除失败：" + ex.Message, "错误",
+            WPF_MES.Shared.ThemedMessageBox.Show("删除失败：" + ex.Message, "错误",
                 MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }

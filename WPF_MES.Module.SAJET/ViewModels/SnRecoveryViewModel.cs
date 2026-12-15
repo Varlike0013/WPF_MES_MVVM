@@ -76,7 +76,7 @@ public partial class SnRecoveryViewModel : ObservableObject
         string input = InputText.Trim();
         if (input.Length == 0)
         {
-            MessageBox.Show("请输入 SN 或重工号。", "提示",
+            WPF_MES.Shared.ThemedMessageBox.Show("请输入 SN 或重工号。", "提示",
                 MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
@@ -104,7 +104,7 @@ public partial class SnRecoveryViewModel : ObservableObject
         catch (Exception ex)
         {
             Logger.Error($"[RECOVERY] Search failed: {ex.Message}");
-            MessageBox.Show("查询失败：" + ex.Message, "错误",
+            WPF_MES.Shared.ThemedMessageBox.Show("查询失败：" + ex.Message, "错误",
                 MessageBoxButton.OK, MessageBoxImage.Error);
             StatusMessage = "查询失败";
         }
@@ -123,12 +123,12 @@ public partial class SnRecoveryViewModel : ObservableObject
 
         if (string.IsNullOrEmpty(sn))
         {
-            MessageBox.Show("请先在左侧或右侧选择一个 SN。", "提示",
+            WPF_MES.Shared.ThemedMessageBox.Show("请先在左侧或右侧选择一个 SN。", "提示",
                 MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
 
-        var confirm = MessageBox.Show(
+        var confirm = WPF_MES.Shared.ThemedMessageBox.Show(
             $"确定要将 SN [{sn}] 恢复到重工前状态吗？\n\n" +
             $"此操作会用 备份状态 覆盖 当前状态。",
             "确认恢复", MessageBoxButton.YesNo, MessageBoxImage.Question);
@@ -141,14 +141,14 @@ public partial class SnRecoveryViewModel : ObservableObject
 
             if (affected == 0)
             {
-                MessageBox.Show($"恢复失败：SN [{sn}] 没有备份记录或当前状态不存在。",
+                WPF_MES.Shared.ThemedMessageBox.Show($"恢复失败：SN [{sn}] 没有备份记录或当前状态不存在。",
                     "提示", MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
 
             Logger.Info($"[RECOVERY] Recovered {sn}, affected={affected}");
 
-            MessageBox.Show($"SN [{sn}] 恢复成功。", "提示",
+            WPF_MES.Shared.ThemedMessageBox.Show($"SN [{sn}] 恢复成功。", "提示",
                 MessageBoxButton.OK, MessageBoxImage.Information);
 
             // 重新查询刷新界面
@@ -157,7 +157,7 @@ public partial class SnRecoveryViewModel : ObservableObject
         catch (Exception ex)
         {
             Logger.Error($"[RECOVERY] Recover failed: {ex.Message}");
-            MessageBox.Show("恢复失败：" + ex.Message, "错误",
+            WPF_MES.Shared.ThemedMessageBox.Show("恢复失败：" + ex.Message, "错误",
                 MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }
@@ -166,7 +166,7 @@ public partial class SnRecoveryViewModel : ObservableObject
     {
         if (!IsReworkNoMode)
         {
-            MessageBox.Show("请先输入重工号查询。", "提示",
+            WPF_MES.Shared.ThemedMessageBox.Show("请先输入重工号查询。", "提示",
                 MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
@@ -174,13 +174,13 @@ public partial class SnRecoveryViewModel : ObservableObject
         string reworkNo = InputText.Trim();
         if (reworkNo.Length == 0 || CurrentItems.Count == 0)
         {
-            MessageBox.Show("没有可恢复的数据。", "提示",
+            WPF_MES.Shared.ThemedMessageBox.Show("没有可恢复的数据。", "提示",
                 MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
 
         // 确认
-        var confirm = MessageBox.Show(
+        var confirm = WPF_MES.Shared.ThemedMessageBox.Show(
             $"确定要恢复重工号 [{reworkNo}] 下的所有 SN 吗？\n\n" +
             $"共 {CurrentItems.Count} 个 SN 将被恢复到重工前状态。\n\n" +
             $"⚠ 此操作会覆盖 G_SN_STATUS 的现有数据。",
@@ -196,7 +196,7 @@ public partial class SnRecoveryViewModel : ObservableObject
 
             Logger.Info($"[RECOVERY] RecoverAll {reworkNo}, affected={affected}");
 
-            MessageBox.Show($"恢复成功。\n\n共影响 {affected} 条记录。", "提示",
+            WPF_MES.Shared.ThemedMessageBox.Show($"恢复成功。\n\n共影响 {affected} 条记录。", "提示",
                 MessageBoxButton.OK, MessageBoxImage.Information);
 
             // 重新查询刷新界面
@@ -205,7 +205,7 @@ public partial class SnRecoveryViewModel : ObservableObject
         catch (Exception ex)
         {
             Logger.Error($"[RECOVERY] RecoverAll failed: {ex.Message}");
-            MessageBox.Show("恢复全部失败：" + ex.Message, "错误",
+            WPF_MES.Shared.ThemedMessageBox.Show("恢复全部失败：" + ex.Message, "错误",
                 MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }
@@ -217,7 +217,7 @@ public partial class SnRecoveryViewModel : ObservableObject
         if (snList.Count == 0)
         {
             StatusMessage = $"重工号 [{reworkNo}] 没有匹配记录";
-            MessageBox.Show($"重工号 [{reworkNo}] 没有匹配记录。", "提示",
+            WPF_MES.Shared.ThemedMessageBox.Show($"重工号 [{reworkNo}] 没有匹配记录。", "提示",
                 MessageBoxButton.OK, MessageBoxImage.Information);
             return;
         }
@@ -240,7 +240,7 @@ public partial class SnRecoveryViewModel : ObservableObject
         if (currentList.Count == 0 && backupList.Count == 0)
         {
             StatusMessage = $"未找到 SN [{sn}]";
-            MessageBox.Show($"未找到 SN [{sn}]。", "提示",
+            WPF_MES.Shared.ThemedMessageBox.Show($"未找到 SN [{sn}]。", "提示",
                 MessageBoxButton.OK, MessageBoxImage.Information);
             return;
         }
